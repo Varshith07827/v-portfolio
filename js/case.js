@@ -2,6 +2,7 @@
 (function () {
   const SV = window.SV, { $, $$, RM, hasG, esc } = SV;
   const P = window.PROJECTS || [];
+  const RUNES = ["ᚠ", "ᚢ", "ᚦ", "ᚨ", "ᚱ", "ᚲ"];
   let ctx = null;
 
   function titleLines(name) {
@@ -14,7 +15,6 @@
     const i = Math.max(0, P.findIndex((p) => p.id === id));
     const p = P[i], next = P[(i + 1) % P.length];
     if (ctx) ctx.revert();
-    SV.navDark.clear(); SV.syncNav();
 
     document.title = p.name + " — Venkata Sai Varshith";
     $("#counter").textContent = p.num + " / 0" + P.length;
@@ -29,7 +29,7 @@
       </figure>`).join("");
     const sects = p.sections.map((s, n) => `
       <section class="c-sect" data-fade>
-        <h2><span>${["I", "II", "III", "IV"][n]}.</span>${esc(s.h.charAt(0) + s.h.slice(1).toLowerCase())}</h2>
+        <h2><span>${RUNES[n]}</span>${esc(s.h.charAt(0) + s.h.slice(1).toLowerCase())}</h2>
         <div class="body">${s.body.map((t) => `<p>${esc(t)}</p>`).join("")}</div>
       </section>`).join("");
     const now = p.now.map((t) => `<li>${esc(t)}</li>`).join("");
@@ -39,11 +39,11 @@
     $("#case-main").innerHTML = `
       <section class="case-hero">
         <div class="wrap">
-          <div class="case-top"><span class="case-roman">Pièce ${p.roman}</span><span class="eyebrow">Dossier · ${p.num} / 0${P.length}</span></div>
+          <div class="case-top"><span class="case-roman">${RUNES[i]}</span><span class="eyebrow">Dossier · ${p.num} / 0${P.length}</span></div>
           <h1 class="case-title" aria-label="${esc(p.name)}">${lines}</h1>
           <p class="case-dek" data-fade>${esc(p.title)}</p>
           <div class="case-meta" data-fade>
-            <p class="blurb dropcap">${esc(p.blurb)}</p>
+            <p class="blurb">${esc(p.blurb)}</p>
             <aside>
               <p class="eyebrow">Built with</p>
               <ul class="stackl">${stack}</ul>
@@ -56,18 +56,18 @@
       <section class="wrap" style="padding-bottom:clamp(40px,8vh,90px)">
         ${sects}
         <section class="c-sect" data-fade>
-          <h2><span>${["I", "II", "III", "IV", "V"][p.sections.length]}.</span>Working today</h2>
+          <h2><span>${RUNES[p.sections.length] || "ᛞ"}</span>Working today</h2>
           <div><ul class="now-list" style="margin-top:0">${now}</ul>${nxt}</div>
         </section>
       </section>
-      <section class="dark" data-nav>
+      <section class="next-sec">
         <div class="wrap">
-          <a class="case-next" href="case.html#${next.id}" data-cursor="Suivant">
-            <span class="eyebrow">Next piece — ${next.roman}</span>
+          <a class="case-next" href="case.html#${next.id}" data-cursor="Next">
+            <span class="eyebrow">Next dossier — ${next.num}</span>
             <b>${esc(next.name)}</b>
             <span class="sub">${esc(next.title)}</span>
           </a>
-          <nav class="case-all" aria-label="All projects"><a href="index.html#work">← All work</a>${all}</nav>
+          <nav class="case-all" aria-label="All projects"><a href="index.html#work">← All dossiers</a>${all}</nav>
         </div>
       </section>`;
 
@@ -76,7 +76,6 @@
     if (!hasG) return;
 
     ctx = gsap.context(() => {
-      SV.watchDark();
       if (RM) return;
       gsap.from(".case-title .inner", { yPercent: 115, duration: 1.6, ease: "power4.out", stagger: 0.12, delay: 0.15 });
       gsap.from(".case-top > *", { opacity: 0, y: 14, duration: 1, stagger: 0.1, delay: 0.3, ease: "power2.out" });
@@ -84,8 +83,8 @@
       $$("[data-fig]").forEach((fig) => {
         const media = $(".fig-media", fig), img = $("img", media);
         gsap.from(media, { clipPath: "inset(0% 0% 100% 0%)", duration: 1.5, ease: "power4.inOut", scrollTrigger: { trigger: fig, start: "top 88%", once: true } });
-        gsap.fromTo(img, { yPercent: -5 }, { yPercent: 5, ease: "none", scrollTrigger: { trigger: fig, start: "top bottom", end: "bottom top", scrub: true } });
-        gsap.from(img, { scale: 1.18, duration: 1.8, ease: "power3.out", scrollTrigger: { trigger: fig, start: "top 88%", once: true } });
+        gsap.fromTo(img, { yPercent: -4 }, { yPercent: 4, ease: "none", scrollTrigger: { trigger: fig, start: "top bottom", end: "bottom top", scrub: true } });
+        gsap.from(img, { scale: 1.16, filter: "saturate(0.2) brightness(0.6)", duration: 1.8, ease: "power3.out", scrollTrigger: { trigger: fig, start: "top 88%", once: true } });
       });
       gsap.from(".case-next b", { yPercent: 40, opacity: 0, duration: 1.3, ease: "power3.out", scrollTrigger: { trigger: ".case-next", start: "top 85%", once: true } });
     });

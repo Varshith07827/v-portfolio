@@ -14,11 +14,11 @@
 <meta property="og:image:height" content="1260">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://www.saiv.me/assets/og.jpg">
-<meta name="theme-color" content="#1A100B">
+<meta name="theme-color" content="#020403">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231A100B'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-size='44' font-style='italic' font-family='Georgia,serif' fill='%23CDA960'%3EV%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Big+Shoulders+Display:wght@700;800;900&family=Cinzel:wght@500;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Runic&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23020403'/%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='%232bff8f' stroke-width='2'/%3E%3Cpath d='M20 20V44L44 20V44Z' fill='none' stroke='%232bff8f' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 <script>
   document.documentElement.classList.add('js');
@@ -28,14 +28,32 @@
 </head>
 <body>
 
-<div class="curtain" aria-hidden="true"><span class="curtain-mono">V</span></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="sig" viewBox="0 0 64 64">
+      <circle cx="32" cy="32" r="29" fill="none" stroke="#2bff8f" stroke-opacity=".55" stroke-width="1.5"/>
+      <circle cx="32" cy="32" r="24.5" fill="none" stroke="#2bff8f" stroke-opacity=".25" stroke-width="1" stroke-dasharray="1 3"/>
+      <path d="M21 20V44L43 20V44Z" fill="none" stroke="#2bff8f" stroke-width="3.2" stroke-linejoin="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="curtain" aria-hidden="true">
+  <div class="gate l"></div><div class="gate r"></div><span class="seam"></span>
+  <svg class="csig"><use href="#sig"/></svg>
+</div>
 <div class="progress" aria-hidden="true"></div>
-<div class="cursor" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"><i></i><b></b></div>
+<canvas id="embers" aria-hidden="true"></canvas>
+<div class="scan" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
 
 <header class="nav" id="nav">
-  <a class="nav-mark" href="index.html">V. S. Varshith</a>
+  <a class="nav-mark" href="index.html" aria-label="Home"><svg class="sig"><use href="#sig"/></svg><span>V. S. <em>Varshith</em></span></a>
+  <span></span>
   <div class="nav-end">
-    <a href="index.html#work">← The atelier</a>
+    <a href="index.html#work">← Archive</a>
     <span id="counter"></span>
   </div>
 </header>
