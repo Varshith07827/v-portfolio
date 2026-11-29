@@ -499,3 +499,22 @@ html.lenis, html.lenis body { height: auto; }
 .flow { gap: 1.5rem; }
 .flow li { font-size: 0.92rem; overflow-wrap: anywhere; }
 .flow li:not(:last-child)::after { right: -1.5rem; width: 1.5rem; }
+
+/* ═══ pass 5: the same type system on the home page ═══ */
+.hero .line { max-width: 22ch; margin-top: 0.6rem; font: italic 400 clamp(2.1rem, 3.9vw, 4.2rem)/1.04 var(--serif); font-variation-settings: normal; letter-spacing: -0.012em; color: var(--ink); }
+.hero .now li { font-size: var(--s1); }
+.hero .now b { font-family: var(--disp); font-weight: 700; font-variation-settings: "wdth" 88; }
+.brief { font-family: var(--mono); }
+.lede { font: italic 400 clamp(1.45rem, 2vw, 2.05rem)/1.2 var(--serif); color: var(--ink-2); max-width: 30ch; text-wrap: balance; }
+.contact .lede { color: rgba(255, 255, 255, 0.9); }
+.card-sub { font: italic 400 1.28rem/1.25 var(--serif); color: var(--ink); }
+.card.wide .card-sub { font-size: clamp(1.4rem, 1.9vw, 1.9rem); }
+.bench p { font: italic 400 1.15rem/1.3 var(--serif); color: var(--ink-2); }
+.wins span { font: italic 400 1.15rem/1.25 var(--serif); }
+.what { font: italic 400 1.2rem/1.3 var(--serif); color: var(--ink-2); }
+.beliefs p { font: italic 400 clamp(1.35rem, 1.8vw, 1.8rem)/1.22 var(--serif); color: rgba(255, 255, 255, 0.9); }
+.kit dd { font: italic 400 1.2rem/1.3 var(--serif); color: var(--ink-2); }
+.degrees li > p:not(.when) { font: italic 400 1.2rem/1.3 var(--serif); }
+.about-body p:first-child { font: italic 400 clamp(1.8rem, 2.6vw, 2.7rem)/1.15 var(--serif); font-variation-settings: normal; letter-spacing: -0.01em; }
+.about-body p:last-child::first-letter { float: left; margin: 0.06em 0.12em 0 0; font: 400 3.6em/0.8 var(--serif); color: var(--writer); }
+.foot p:last-child { font-family: var(--serif); font-style: italic; font-size: 1.05rem; }
