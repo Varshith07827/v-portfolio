@@ -527,3 +527,114 @@ html.lenis, html.lenis body { height: auto; }
 .card-top b, .job h3, .degrees h3, .beliefs b, .tiles h3 { font-weight: 680; letter-spacing: -0.005em; }
 .lesson-no b, .ch-no, .takeaways li b { font-weight: 600; font-variation-settings: "wdth" 84; letter-spacing: 0; }
 .next a b { font-weight: 680; font-variation-settings: "wdth" 86; letter-spacing: -0.01em; }
+
+/* ═══ pass 7: one type system, rich colour ═══════════════════════════
+   Instrument Serif is the only display face (upright for headings and numbers,
+   italic for emphasis). Geist for body and interface. Mono only for agent output.
+   Deep ink canvas, warm ivory frames, jewel-tone section blocks. */
+:root {
+  --canvas: #121622; --dot: #283043;
+  --paper: #f6f1e7; --paper-2: #fbf8f1;
+  --ink: #16181f; --ink-2: #3a3d47; --mute: #6c6f79; --rule: #e0d8c6; --soft: #ece5d5;
+  --planner: #2f45e0; --writer: #e5482b; --designer: #7a3be6; --builder: #0b8b6c; --researcher: #e09a12; --reviewer: #c8195a;
+  --disp: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+}
+html { font-synthesis: none; }
+body { background: radial-gradient(circle at 1px 1px, var(--dot) 1px, transparent 1.4px) 0 0 / 22px 22px, radial-gradient(120% 80% at 30% 0%, #1b2236 0%, var(--canvas) 60%); background-color: var(--canvas); color: var(--ink); }
+::selection { background: #ffd9a8; color: var(--ink); }
+
+/* every display element: the serif, regular weight, sensible tracking */
+.brand, .sec h2, .name, .c-title, .line, .sub, .card-top b, .bench b, .wins p, .big, .nums p, .facts b, .job h3, .tiles h3, .degrees h3,
+.beliefs b, .kit dt, .plat h3, .plat dd, .aside-h, .lesson-no b, .ch-no, .takeaways li b, .next a b, .toc a, .lesson-meta b, .crew-head h2 {
+  font-family: var(--disp); font-weight: 400; font-variation-settings: normal; font-stretch: normal;
+}
+.sec h2 { font-size: clamp(3.2rem, 5.8vw, 6.6rem); line-height: 0.96; letter-spacing: -0.015em; }
+.name { font-size: clamp(4.6rem, 11.5vw, 14rem); line-height: 0.86; letter-spacing: -0.025em; max-width: 9ch;
+  transition: font-size 1.3s var(--ease), letter-spacing 1.3s var(--ease); }
+.crew-on .name:not(.styled) { font-family: var(--body); font-weight: 300; font-size: clamp(2.6rem, 5.4vw, 6rem); letter-spacing: -0.03em; line-height: 1; }
+.c-title { font-size: clamp(4.4rem, 12vw, 14rem); line-height: 0.86; letter-spacing: -0.025em; }
+.crew-on .c-title:not(.styled) { font-family: var(--body); font-weight: 300; font-size: clamp(2.6rem, 6vw, 6.6rem); letter-spacing: -0.03em; }
+.brand { font-size: 1.45rem; letter-spacing: -0.01em; }
+.card-top b { font-size: 2.15rem; letter-spacing: -0.01em; }
+.card.wide .card-top b { font-size: 3.1rem; }
+.bench b { font-size: 1.55rem; }
+.wins p { font-size: clamp(3.6rem, 5.6vw, 6rem); letter-spacing: -0.02em; line-height: 0.9; }
+.big { font-size: clamp(4.6rem, 7vw, 8rem); letter-spacing: -0.02em; }
+.nums p, .facts b { letter-spacing: -0.02em; }
+.facts b { font-size: 3.2rem; line-height: 1; }
+.job h3 { font-size: 2.6rem; letter-spacing: -0.01em; }
+.tiles h3, .kit dt { font-size: 1.6rem; }
+.degrees h3 { font-size: 2.2rem; line-height: 1.05; }
+.beliefs b { font-size: clamp(2.2rem, 3.2vw, 3.4rem); line-height: 1.02; }
+.plat h3 { font-size: 1.8rem; }
+.plat dd { font-size: 2.1rem; }
+.sub { font-size: 2.2rem; }
+.toc a { font-size: 1.45rem; }
+.lesson-meta b { font-size: 1.5rem; }
+.lesson-no b, .ch-no, .takeaways li b { -webkit-text-stroke-width: 1.5px; letter-spacing: -0.01em; }
+.next a b { letter-spacing: -0.02em; }
+.crew-head h2 { font-size: 1.5rem; }
+.now b { font-family: var(--body); font-weight: 600; }
+
+/* interface labels: Geist, sentence case — mono is reserved for the agents */
+.when, .card-top em, .bench span, .stack li, .feat li, .figs figcaption b, .toc a span, .flow li span, .s-num {
+  font-family: var(--body); font-weight: 600; letter-spacing: 0.01em; text-transform: none;
+}
+.when { font-size: 0.85rem; }
+.stack li, .feat li { font-size: 0.82rem; }
+
+/* chrome on the dark canvas */
+.top { background: rgba(18, 22, 34, 0.82); border-bottom-color: #232a3b; }
+.brand, .links a { color: #f3eee3; }
+.links a:hover { color: #fff; border-color: #f3eee3; }
+.pill { background: #1c2232; border-color: #2c3447; color: #d9d4c8; }
+.crew-done .pill i { background: #f3eee3; }
+.crew { background: #181d2b; border-color: #2a3245; color: #e9e4d8; box-shadow: 0 30px 70px -30px rgba(0, 0, 0, 0.7); }
+.crew-head, .roster, .crew-ctl { border-color: #2a3245; }
+#buildPct, .roster .n { color: #a7acb9; }
+.bar { background: #262d3e; }
+.roster .st { color: #8e94a3; }
+.roster li.busy { background: color-mix(in srgb, var(--c) 22%, transparent); }
+.roster li.busy .st { color: #e9e4d8; }
+.log { color: #c9c5ba; }
+.log time { color: #6e7587; }
+.log b { color: color-mix(in srgb, var(--c) 70%, #fff); }
+.crew-ctl button { border-color: #353e54; color: #e9e4d8; }
+.crew-ctl button:first-child { background: #f3eee3; color: var(--ink); border-color: #f3eee3; }
+.crew-ctl button:hover { border-color: #f3eee3; }
+.crew-toggle, .ticker { color: #e9e4d8; }
+.readbar i { box-shadow: 0 0 12px rgba(255, 200, 120, 0.35); }
+
+/* frames: warm ivory paper on ink */
+.sec { background: var(--paper); border-color: transparent; box-shadow: 0 30px 60px -40px rgba(0, 0, 0, 0.8); }
+.sec::before { color: #fff; }
+.sec.reviewed::after { color: #f2b3c8; }
+.crew-on .sec:not(.framed) { border-color: color-mix(in srgb, var(--tone, #5a6278) 70%, #5a6278); }
+.crew-on .sec:not(.framed)::before { color: color-mix(in srgb, var(--tone) 60%, #fff); }
+.crew-on [data-b].b-pending:not(.b-text) { outline-color: #c9bfa8; background-image: repeating-linear-gradient(135deg, rgba(22, 24, 31, 0.05) 0 7px, transparent 7px 14px); }
+.crew-on .b-text.b-pending { background: linear-gradient(90deg, var(--soft), #f4efe4 40%, var(--soft)) 0 0 / 200% 100%; }
+.foot { color: #a3a8b6; }
+.foot .link { color: #f3eee3; }
+.card, .bench a, .bench li > div, .tiles li, .plat, .degrees li, .wins li { background: var(--paper-2); }
+.card { border-color: var(--rule); }
+.shot { background: var(--soft); }
+.btn { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.btn.ghost { background: transparent; color: var(--ink); }
+
+/* jewel-tone blocks */
+.record, .lesson-nums { background: var(--builder); }
+.record h2, .lesson-nums h2 { color: #fff; }
+.record .lede { color: rgba(255, 255, 255, 0.88); }
+.record .wins li, .lesson-nums .wins li { border-color: transparent; }
+.record .badges li { background: rgba(255, 255, 255, 0.14); color: #fff; }
+.record .plat { border-color: transparent; }
+.school { background: var(--researcher); }
+.school h2, .school .lede { color: var(--ink); }
+.school .degrees li { border-color: transparent; }
+.school .degrees b { background: var(--ink); color: #ffd68a; }
+.think { background: var(--designer); }
+.contact { background: var(--planner); }
+.crew-on .record:not(.framed), .crew-on .lesson-nums:not(.framed), .crew-on .school:not(.framed) { background: transparent; }
+.record .b-text.b-pending, .school .b-text.b-pending { background: rgba(255, 255, 255, 0.22); }
+.brief { background: #e7e8fb; color: #24339d; }
