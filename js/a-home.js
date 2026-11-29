@@ -8,7 +8,7 @@
       <span class="shot"><img src="${esc(p.gallery[0].src)}" alt="${esc(p.gallery[0].alt)}" loading="${i < 2 ? "eager" : "lazy"}"></span>
       <span class="card-body">
         <span class="card-top"><b>${esc(p.name)}</b><em>${p.num}</em></span>
-        <span class="card-sub">${esc(p.title)}</span>
+        <span class="card-sub">${esc((window.ONE_LINERS || {})[p.id] || p.title)}</span>
         <span class="card-tags">${esc(p.tags.replace(/ · /g, ", "))}</span>
       </span>
     </a>`).join("");
