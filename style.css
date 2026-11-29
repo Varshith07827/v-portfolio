@@ -251,7 +251,7 @@ html.arriving .curtain .gate { transform: translateX(0) !important; }
 .job-role { font-size: 1rem; color: var(--steel-2); }
 .job ul { display: grid; gap: 0.9rem; }
 .job li { position: relative; padding-left: 1.7rem; color: var(--text); font-size: 1.1rem; }
-.job li::before { content: "ᛞ"; position: absolute; left: 0; top: 0.1em; font: 400 0.85rem var(--rune); color: var(--em); }
+.job li::before { content: ""; position: absolute; left: 0; top: 0.3em; width: 0.95rem; height: 0.95rem; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cg fill='none' stroke='%232bff8f' stroke-width='12' stroke-linejoin='round'%3E%3Cpath d='M100 40 L152 70 L152 130 L100 160 L48 130 L48 70 Z'/%3E%3Cpath d='M126 100 L113 122.5 L87 122.5 L74 100 L87 77.5 L113 77.5 Z'/%3E%3Cpath d='M100 40 L152 130 L48 130 Z'/%3E%3Cpath d='M152 70 L100 160 L48 70 Z'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat; }
 
 /* ── arsenal ────────────────────────────────────────────────── */
 .arsenal-head { max-width: 44rem; }
@@ -373,7 +373,7 @@ html.arriving .curtain .gate { transform: translateX(0) !important; }
 .c-sect .body { display: grid; gap: 1.4rem; max-width: 46rem; font-size: 1.2rem; line-height: 1.65; color: var(--text); }
 .now-list { display: grid; gap: 0.9rem; max-width: 50rem; }
 .now-list li { position: relative; padding-left: 1.8rem; font-size: 1.12rem; color: var(--text); }
-.now-list li::before { content: "ᛞ"; position: absolute; left: 0; top: 0.1em; font: 400 0.85rem var(--rune); color: var(--em); }
+.now-list li::before { content: ""; position: absolute; left: 0; top: 0.3em; width: 0.95rem; height: 0.95rem; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cg fill='none' stroke='%232bff8f' stroke-width='12' stroke-linejoin='round'%3E%3Cpath d='M100 40 L152 70 L152 130 L100 160 L48 130 L48 70 Z'/%3E%3Cpath d='M126 100 L113 122.5 L87 122.5 L74 100 L87 77.5 L113 77.5 Z'/%3E%3Cpath d='M100 40 L152 130 L48 130 Z'/%3E%3Cpath d='M152 70 L100 160 L48 70 Z'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat; }
 .next-h { margin: 2.4rem 0 1.2rem; }
 .case-next { display: block; padding: clamp(5rem, 14vh, 10rem) 0 3rem; }
 .case-next b { display: block; margin-top: 1.4rem; font: 900 clamp(4rem, 13vw, 16rem)/0.84 var(--display); text-transform: uppercase; color: transparent; -webkit-text-stroke: 1px rgba(141, 255, 192, 0.6); transition: color 0.6s, text-shadow 0.6s; }
@@ -470,3 +470,20 @@ html.js body:not(.intro) .hero-title .inner, html.js body:not(.intro) .hero-bg, 
 html.js body:not(.intro) .hero-bg, html.js body:not(.intro) .hero-ui { visibility: hidden; }
 .hero-title { bottom: 19vh; }
 .hero-dek { bottom: 6vh; }
+
+/* ── Doom's gauntlet sigil, used as the site's rune ─────────── */
+.gl { width: 1em; height: 1em; stroke: currentColor; stroke-width: 9; fill: none; overflow: visible; }
+.eyebrow .rn { display: inline-flex; font-family: var(--mono); }
+.eyebrow .rn .gl { width: 1.5em; height: 1.5em; }
+.nav-links a i { font-family: var(--mono); font-size: 0.9em; letter-spacing: 0.1em; }
+.menu a em { font-family: var(--mono); }
+.mq-star { display: inline-flex; font-size: 2.6rem; color: var(--em); filter: drop-shadow(0 0 0.8rem var(--em)); }
+.mq-star .gl { stroke-width: 7; }
+.runes-bg { font-size: clamp(14rem, 34vw, 36rem); display: block; line-height: 0; color: rgba(43, 255, 143, 0.16); }
+.runes-bg .gl { width: 1em; height: 1em; stroke-width: 1.6; }
+.plate .rn { right: 1.1rem; top: 0.9rem; font-size: 4.2rem; line-height: 1; color: rgba(43, 255, 143, 0.22); }
+.plate .rn .gl { stroke-width: 5; }
+.case-roman { font-size: 3.4rem; line-height: 1; display: inline-flex; filter: drop-shadow(0 0 1.2rem rgba(43, 255, 143, 0.6)); }
+.case-roman .gl { stroke-width: 7; }
+.c-sect h2 span { font-size: 2.2rem; line-height: 1; margin-bottom: 0.8rem; }
+.c-sect h2 span .gl { stroke-width: 7; }

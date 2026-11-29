@@ -2,7 +2,8 @@
 (function () {
   const SV = window.SV, { $, $$, RM, hasG, esc } = SV;
   const P = window.PROJECTS || [];
-  const RUNES = ["ᚠ", "ᚢ", "ᚦ", "ᚨ", "ᚱ", "ᚲ"];
+  const GL = '<svg class="gl" viewBox="0 0 200 200" aria-hidden="true"><use href="#glyph"/></svg>';
+  const RUNES = [GL, GL, GL, GL, GL, GL];
   let ctx = null;
 
   function titleLines(name) {
@@ -56,7 +57,7 @@
       <section class="wrap" style="padding-bottom:clamp(40px,8vh,90px)">
         ${sects}
         <section class="c-sect" data-fade>
-          <h2><span>${RUNES[p.sections.length] || "ᛞ"}</span>Working today</h2>
+          <h2><span>${GL}</span>Working today</h2>
           <div><ul class="now-list" style="margin-top:0">${now}</ul>${nxt}</div>
         </section>
       </section>

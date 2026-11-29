@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Big+Shoulders+Display:wght@700;800;900&family=Cinzel:wght@500;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Runic&display=swap" rel="stylesheet">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23020403'/%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='%232bff8f' stroke-width='2'/%3E%3Cpath d='M20 20V44L44 20V44Z' fill='none' stroke='%232bff8f' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23020403'/%3E%3Cg fill='none' stroke='%232bff8f' stroke-width='3' stroke-linejoin='round'%3E%3Cpath d='M32 10L50 21V43L32 54L14 43V21Z'/%3E%3Cpath d='M32 10L50 43H14Z'/%3E%3Cpath d='M50 21L32 54L14 21Z'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 <script>
   document.documentElement.classList.add('js');
@@ -33,10 +33,11 @@
 <!-- shared sigil -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
+    <symbol id="glyph" viewBox="0 0 200 200"><g fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M100 40 L152 70 L152 130 L100 160 L48 130 L48 70 Z"/><path d="M126 100 L113 122.5 L87 122.5 L74 100 L87 77.5 L113 77.5 Z"/><path d="M100 40 L152 130 L48 130 Z"/><path d="M152 70 L100 160 L48 70 Z"/><path d="M48 100 H32 L24 88 L10 94 M32 100 L24 112 L10 106"/><path d="M152 100 H168 L176 88 L190 94 M168 100 L176 112 L190 106"/><path d="M100 160 V178 M90 168 L100 180 L110 168 M100 40 V24 M92 32 L100 22 L108 32"/></g></symbol>
     <symbol id="sig" viewBox="0 0 64 64">
       <circle cx="32" cy="32" r="29" fill="none" stroke="#2bff8f" stroke-opacity=".55" stroke-width="1.5"/>
       <circle cx="32" cy="32" r="24.5" fill="none" stroke="#2bff8f" stroke-opacity=".25" stroke-width="1" stroke-dasharray="1 3"/>
-      <path d="M21 20V44L43 20V44Z" fill="none" stroke="#2bff8f" stroke-width="3.2" stroke-linejoin="round"/>
+      <g transform="translate(32 32) scale(.2) translate(-100 -100)" fill="none" stroke="#2bff8f" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"><path d="M100 40 L152 70 L152 130 L100 160 L48 130 L48 70 Z"/><path d="M126 100 L113 122.5 L87 122.5 L74 100 L87 77.5 L113 77.5 Z"/><path d="M100 40 L152 130 L48 130 Z"/><path d="M152 70 L100 160 L48 70 Z"/><path d="M48 100 H32 L24 88 L10 94 M32 100 L24 112 L10 106"/><path d="M152 100 H168 L176 88 L190 94 M168 100 L176 112 L190 106"/><path d="M100 160 V178 M90 168 L100 180 L110 168 M100 40 V24 M92 32 L100 22 L108 32"/></g>
     </symbol>
   </defs>
 </svg>
@@ -50,10 +51,10 @@
         <defs><path id="lrp" d="M200,200 m-176,0 a176,176 0 1,1 352,0 a176,176 0 1,1 -352,0"/></defs>
         <circle cx="200" cy="200" r="196" fill="none" stroke="#2bff8f" stroke-opacity=".22"/>
         <circle class="draw" cx="200" cy="200" r="196" fill="none" stroke="#2bff8f" stroke-width="2.4" stroke-dasharray="1232" stroke-dashoffset="1232" transform="rotate(-90 200 200)"/>
-        <g class="spin"><text font-family="Noto Sans Runic, sans-serif" font-size="22" fill="#2bff8f" fill-opacity=".8" letter-spacing="9"><textPath href="#lrp" textLength="1100" lengthAdjust="spacing">ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗᛚᛜᛞᛟᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗᛚᛜᛞᛟ</textPath></text></g>
+        <g class="spin"><text font-family="JetBrains Mono, monospace" font-size="15" fill="#2bff8f" fill-opacity=".8" letter-spacing="6"><textPath href="#lrp" textLength="1100" lengthAdjust="spacing">VENKATA SAI VARSHITH · AI · SYSTEMS · AUTOMATION · VISAKHAPATNAM · DOOMSDAY · </textPath></text></g>
         <g class="spin2"><circle cx="200" cy="200" r="138" fill="none" stroke="#8dffc0" stroke-opacity=".35" stroke-dasharray="2 9"/><path d="M200 62 L338 200 L200 338 L62 200 Z" fill="none" stroke="#2bff8f" stroke-opacity=".45"/></g>
         <circle cx="200" cy="200" r="96" fill="rgba(43,255,143,.05)" stroke="#2bff8f" stroke-opacity=".5"/>
-        <path class="dag" d="M160 150V250L240 150V250Z" fill="none" stroke="#8dffc0" stroke-width="9" stroke-linejoin="round" stroke-dasharray="520" stroke-dashoffset="520"/>
+        <g transform="translate(100 100)"><path class="dag" d="M100 40 L152 70 L152 130 L100 160 L48 130 L48 70 Z" pathLength="1" fill="none" stroke="#8dffc0" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="1" stroke-dashoffset="1"/><path class="dag" d="M126 100 L113 122.5 L87 122.5 L74 100 L87 77.5 L113 77.5 Z" pathLength="1" fill="none" stroke="#8dffc0" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="1" stroke-dashoffset="1"/><path class="dag" d="M100 40 L152 130 L48 130 Z" pathLength="1" fill="none" stroke="#8dffc0" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="1" stroke-dashoffset="1"/><path class="dag" d="M152 70 L100 160 L48 70 Z" pathLength="1" fill="none" stroke="#8dffc0" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="1" stroke-dashoffset="1"/><path class="dag" d="M48 100 H32 L24 88 L10 94 M32 100 L24 112 L10 106" pathLength="1" fill="none" stroke="#8dffc0" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="1" stroke-dashoffset="1"/><path class="dag" d="M152 100 H168 L176 88 L190 94 M168 100 L176 112 L190 106" pathLength="1" fill="none" stroke="#8dffc0" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="1" stroke-dashoffset="1"/><path class="dag" d="M100 160 V178 M90 168 L100 180 L110 168 M100 40 V24 M92 32 L100 22 L108 32" pathLength="1" fill="none" stroke="#8dffc0" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="1" stroke-dashoffset="1"/></g>
       </svg>
     </div>
     <p class="loader-count"><span id="lc">0</span><small>%</small></p>
@@ -73,24 +74,24 @@
 <header class="nav" id="nav">
   <a class="nav-mark" href="#top" aria-label="Back to top"><svg class="sig"><use href="#sig"/></svg><span>V. S. <em>Varshith</em></span></a>
   <nav class="nav-links" aria-label="Sections">
-    <a href="#work"><i>ᚠ</i>Archive</a>
-    <a href="#campaigns"><i>ᚢ</i>Campaigns</a>
-    <a href="#arsenal"><i>ᚦ</i>Arsenal</a>
-    <a href="#trials"><i>ᚨ</i>Trials</a>
-    <a href="#portrait"><i>ᚱ</i>About</a>
-    <a href="#contact"><i>ᚲ</i>Contact</a>
+    <a href="#work"><i>01</i>Archive</a>
+    <a href="#campaigns"><i>02</i>Campaigns</a>
+    <a href="#arsenal"><i>03</i>Arsenal</a>
+    <a href="#trials"><i>04</i>Trials</a>
+    <a href="#portrait"><i>05</i>About</a>
+    <a href="#contact"><i>06</i>Contact</a>
   </nav>
   <div class="nav-end clocks"><span>IST <b data-clock="Asia/Kolkata">--:--</b></span><span>UTC <b data-clock="UTC">--:--</b></span></div>
   <button class="nav-btn" id="menuBtn" aria-label="Open menu">Menu</button>
 </header>
 <div class="menu" id="menu" aria-label="Menu">
   <button class="menu-close" id="menuClose">Close ✕</button>
-  <a href="#work"><span><em>ᚠ</em>Archive</span></a>
-  <a href="#campaigns"><span><em>ᚢ</em>Campaigns</span></a>
-  <a href="#arsenal"><span><em>ᚦ</em>Arsenal</span></a>
-  <a href="#trials"><span><em>ᚨ</em>Trials</span></a>
-  <a href="#portrait"><span><em>ᚱ</em>About</span></a>
-  <a href="#contact"><span><em>ᚲ</em>Contact</span></a>
+  <a href="#work"><span><em>01</em>Archive</span></a>
+  <a href="#campaigns"><span><em>02</em>Campaigns</span></a>
+  <a href="#arsenal"><span><em>03</em>Arsenal</span></a>
+  <a href="#trials"><span><em>04</em>Trials</span></a>
+  <a href="#portrait"><span><em>05</em>About</span></a>
+  <a href="#contact"><span><em>06</em>Contact</span></a>
 </div>
 
 <main id="top">
@@ -123,9 +124,9 @@
   <!-- ═════════════ decree ═════════════ -->
   <section class="decree" id="manifesto">
     <div class="decree-fig" aria-hidden="true"><img src="assets/doom-glass.jpg" alt="" loading="lazy"></div>
-    <div class="runes-bg" aria-hidden="true">ᛞ</div>
+    <div class="runes-bg" aria-hidden="true"><svg class="gl" viewBox="0 0 200 200" aria-hidden="true"><use href="#glyph"/></svg></div>
     <div class="wrap">
-      <p class="eyebrow"><span class="rn">ᛞ</span> The decree</p>
+      <p class="eyebrow"><span class="rn"><svg class="gl" viewBox="0 0 200 200" aria-hidden="true"><use href="#glyph"/></svg></span> The decree</p>
       <p class="decree-quote" id="credo">I build systems that ship — not prototypes that collect <em>stars.</em></p>
       <div class="decree-foot" data-fade>
         <p class="lead">Most of what I make sits somewhere between AI, systems and automation: things that drive other software, model infrastructure, or read documents nobody wants to read.</p>
@@ -136,12 +137,12 @@
   <section class="mq" aria-hidden="true" id="mq">
     <div class="mq-track">
       <div class="mq-group">
-        <span class="mq-item fill">Artificial Intelligence</span><i class="mq-star">ᛞ</i>
-        <span class="mq-item">Browser Automation</span><i class="mq-star">ᛞ</i>
-        <span class="mq-item fill">Digital Twins</span><i class="mq-star">ᛞ</i>
-        <span class="mq-item">Desktop Automation</span><i class="mq-star">ᛞ</i>
-        <span class="mq-item fill">Infrastructure</span><i class="mq-star">ᛞ</i>
-        <span class="mq-item">Machine Learning</span><i class="mq-star">ᛞ</i>
+        <span class="mq-item fill">Artificial Intelligence</span><i class="mq-star"><svg class="gl" viewBox="0 0 200 200" aria-hidden="true"><use href="#glyph"/></svg></i>
+        <span class="mq-item">Browser Automation</span><i class="mq-star"><svg class="gl" viewBox="0 0 200 200" aria-hidden="true"><use href="#glyph"/></svg></i>
+        <span class="mq-item fill">Digital Twins</span><i class="mq-star"><svg class="gl" viewBox="0 0 200 200" aria-hidden="true"><use href="#glyph"/></svg></i>
+        <span class="mq-item">Desktop Automation</span><i class="mq-star"><svg class="gl" viewBox="0 0 200 200" aria-hidden="true"><use href="#glyph"/></svg></i>
+        <span class="mq-item fill">Infrastructure</span><i class="mq-star"><svg class="gl" viewBox="0 0 200 200" aria-hidden="true"><use href="#glyph"/></svg></i>
+        <span class="mq-item">Machine Learning</span><i class="mq-star"><svg class="gl" viewBox="0 0 200 200" aria-hidden="true"><use href="#glyph"/></svg></i>
       </div>
     </div>
   </section>
@@ -151,7 +152,7 @@
     <div class="wrap archive-head">
       <div class="sec-head" style="margin-bottom:0">
         <div>
-          <p class="eyebrow"><span class="rn">ᚠ</span> Archive · 01</p>
+          <p class="eyebrow"><span class="rn"><svg class="gl" viewBox="0 0 200 200" aria-hidden="true"><use href="#glyph"/></svg></span> Archive · 01</p>
           <h2 class="h2" id="work-h" data-split>Six <em>dossiers</em></h2>
         </div>
         <p class="sec-note" data-fade>Six systems, each captured running. Keep scrolling to move through the archive; open one to read the file.</p>
@@ -177,7 +178,7 @@
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <p class="eyebrow"><span class="rn">ᚢ</span> Campaigns · 02</p>
+          <p class="eyebrow"><span class="rn"><svg class="gl" viewBox="0 0 200 200" aria-hidden="true"><use href="#glyph"/></svg></span> Campaigns · 02</p>
           <h2 class="h2" id="par-h" data-split>Where I have <em>served</em></h2>
         </div>
       </div>
@@ -229,19 +230,19 @@
   <section class="sec" id="arsenal" aria-labelledby="met-h">
     <div class="wrap">
       <div class="arsenal-head">
-        <p class="eyebrow"><span class="rn">ᚦ</span> Arsenal · 03</p>
+        <p class="eyebrow"><span class="rn"><svg class="gl" viewBox="0 0 200 200" aria-hidden="true"><use href="#glyph"/></svg></span> Arsenal · 03</p>
         <h2 class="h2" id="met-h" data-split>How I <em>build</em></h2>
         <p data-fade>A working kit, kept deliberately small, and sharpened by use.</p>
       </div>
       <ol class="plates" data-stagger>
-        <li class="plate"><span class="rn">ᚠ</span><h3>AI / ML</h3><p>TensorFlow · OpenCV · YOLO · LangChain · spaCy · LLMs · prompt engineering · NLP</p></li>
-        <li class="plate"><span class="rn">ᚢ</span><h3>Automation</h3><p>Playwright · Selenium · n8n · Windows UI Automation · webhooks · schedulers · retries</p></li>
-        <li class="plate"><span class="rn">ᚦ</span><h3>Backend</h3><p>FastAPI · Flask · Node.js · Express · REST APIs · SQLAlchemy · auth &amp; RBAC</p></li>
-        <li class="plate"><span class="rn">ᚨ</span><h3>Frontend</h3><p>React · TypeScript · JavaScript · Zustand · Tailwind · Cesium / Resium · PWA</p></li>
-        <li class="plate"><span class="rn">ᚱ</span><h3>Data</h3><p>Python · pandas · matplotlib · NetworkX · SQL · SQLite · MongoDB · Supabase · OpenStreetMap / Overpass</p></li>
-        <li class="plate"><span class="rn">ᚲ</span><h3>Tooling</h3><p>Git · Cursor · Claude Code · v0 · Bolt · multithreading · testing · deployment</p></li>
-        <li class="plate"><span class="rn">ᚷ</span><h3>Where ideas start</h3><p>Observation · situations · environment</p></li>
-        <li class="plate"><span class="rn">ᚹ</span><h3>Interests</h3><p>Loads of free AI tools · computers &amp; machines</p></li>
+        <li class="plate"><span class="rn"><svg class="gl" viewBox="0 0 200 200" aria-hidden="true"><use href="#glyph"/></svg></span><h3>AI / ML</h3><p>TensorFlow · OpenCV · YOLO · LangChain · spaCy · LLMs · prompt engineering · NLP</p></li>
+        <li class="plate"><span class="rn"><svg class="gl" viewBox="0 0 200 200" aria-hidden="true"><use href="#glyph"/></svg></span><h3>Automation</h3><p>Playwright · Selenium · n8n · Windows UI Automation · webhooks · schedulers · retries</p></li>
+        <li class="plate"><span class="rn"><svg class="gl" viewBox="0 0 200 200" aria-hidden="true"><use href="#glyph"/></svg></span><h3>Backend</h3><p>FastAPI · Flask · Node.js · Express · REST APIs · SQLAlchemy · auth &amp; RBAC</p></li>
+        <li class="plate"><span class="rn"><svg class="gl" viewBox="0 0 200 200" aria-hidden="true"><use href="#glyph"/></svg></span><h3>Frontend</h3><p>React · TypeScript · JavaScript · Zustand · Tailwind · Cesium / Resium · PWA</p></li>
+        <li class="plate"><span class="rn"><svg class="gl" viewBox="0 0 200 200" aria-hidden="true"><use href="#glyph"/></svg></span><h3>Data</h3><p>Python · pandas · matplotlib · NetworkX · SQL · SQLite · MongoDB · Supabase · OpenStreetMap / Overpass</p></li>
+        <li class="plate"><span class="rn"><svg class="gl" viewBox="0 0 200 200" aria-hidden="true"><use href="#glyph"/></svg></span><h3>Tooling</h3><p>Git · Cursor · Claude Code · v0 · Bolt · multithreading · testing · deployment</p></li>
+        <li class="plate"><span class="rn"><svg class="gl" viewBox="0 0 200 200" aria-hidden="true"><use href="#glyph"/></svg></span><h3>Where ideas start</h3><p>Observation · situations · environment</p></li>
+        <li class="plate"><span class="rn"><svg class="gl" viewBox="0 0 200 200" aria-hidden="true"><use href="#glyph"/></svg></span><h3>Interests</h3><p>Loads of free AI tools · computers &amp; machines</p></li>
       </ol>
     </div>
   </section>
@@ -251,7 +252,7 @@
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <p class="eyebrow"><span class="rn">ᚨ</span> Trials · 04</p>
+          <p class="eyebrow"><span class="rn"><svg class="gl" viewBox="0 0 200 200" aria-hidden="true"><use href="#glyph"/></svg></span> Trials · 04</p>
           <h2 class="h2" id="ep-h" data-split>Breaking problems <em>down</em></h2>
         </div>
         <p class="sec-note" data-fade>The other side of building systems. Figures below are pulled live from LeetCode and CodeChef.</p>
@@ -322,7 +323,7 @@
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <p class="eyebrow"><span class="rn">ᚾ</span> Conquests · 05</p>
+          <p class="eyebrow"><span class="rn"><svg class="gl" viewBox="0 0 200 200" aria-hidden="true"><use href="#glyph"/></svg></span> Conquests · 05</p>
           <h2 class="h2" id="pal-h" data-split>By the <em>numbers</em></h2>
         </div>
       </div>
@@ -343,7 +344,7 @@
         <figcaption>File V·S·V — subject at rest</figcaption>
       </figure>
       <div>
-        <p class="eyebrow"><span class="rn">ᚱ</span> Portrait · 06</p>
+        <p class="eyebrow"><span class="rn"><svg class="gl" viewBox="0 0 200 200" aria-hidden="true"><use href="#glyph"/></svg></span> Portrait · 06</p>
         <h2 class="sr" id="por-h">About</h2>
         <p class="pull" data-split>An engineer who learns by <em>building.</em></p>
         <div class="prose" data-fade>
@@ -358,7 +359,7 @@
   <section class="sec audience" id="contact" aria-labelledby="con-h">
     <div class="aud-bg" aria-hidden="true"><img src="assets/doom-silhouette.jpg" alt="" loading="lazy"></div>
     <div class="wrap">
-      <p class="eyebrow"><span class="rn">ᚲ</span> Request an audience · 07</p>
+      <p class="eyebrow"><span class="rn"><svg class="gl" viewBox="0 0 200 200" aria-hidden="true"><use href="#glyph"/></svg></span> Request an audience · 07</p>
       <div class="corr">
         <div>
           <h2 class="sign" id="con-h" data-split>Build something <em>useful.</em></h2>
@@ -371,7 +372,7 @@
                 <radialGradient id="sm" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#8dffc0"/><stop offset=".5" stop-color="#1f6b3e"/><stop offset="1" stop-color="#03150a"/></radialGradient></defs>
               <circle cx="100" cy="100" r="98" fill="none" stroke="#2bff8f" stroke-opacity=".5"/>
               <g class="spin"><text font-size="11.4" fill="#8dffc0" letter-spacing="3.4" font-family="JetBrains Mono, monospace"><textPath href="#sumPath" textLength="520" lengthAdjust="spacing">REQUEST AN AUDIENCE · WRITE TO ME · REQUEST AN AUDIENCE · </textPath></text></g>
-              <g class="core"><circle cx="100" cy="100" r="62" fill="url(#sm)" stroke="#8dffc0" stroke-opacity=".7"/><path d="M80 78V122L120 78V122Z" fill="none" stroke="#020403" stroke-width="7" stroke-linejoin="round" opacity=".75"/><path d="M80 78V122L120 78V122Z" fill="none" stroke="#eafff3" stroke-width="2.6" stroke-linejoin="round"/></g>
+              <g class="core"><circle cx="100" cy="100" r="62" fill="url(#sm)" stroke="#8dffc0" stroke-opacity=".7"/><g transform="translate(100 100) scale(.36) translate(-100 -100)" fill="none" stroke-linejoin="round" stroke-linecap="round"><g stroke="#020403" stroke-width="16" opacity=".7"><path d="M100 40 L152 70 L152 130 L100 160 L48 130 L48 70 Z"/><path d="M126 100 L113 122.5 L87 122.5 L74 100 L87 77.5 L113 77.5 Z"/><path d="M100 40 L152 130 L48 130 Z"/><path d="M152 70 L100 160 L48 70 Z"/><path d="M48 100 H32 L24 88 L10 94 M32 100 L24 112 L10 106"/><path d="M152 100 H168 L176 88 L190 94 M168 100 L176 112 L190 106"/><path d="M100 160 V178 M90 168 L100 180 L110 168 M100 40 V24 M92 32 L100 22 L108 32"/></g><g stroke="#eafff3" stroke-width="7"><path d="M100 40 L152 70 L152 130 L100 160 L48 130 L48 70 Z"/><path d="M126 100 L113 122.5 L87 122.5 L74 100 L87 77.5 L113 77.5 Z"/><path d="M100 40 L152 130 L48 130 Z"/><path d="M152 70 L100 160 L48 70 Z"/><path d="M48 100 H32 L24 88 L10 94 M32 100 L24 112 L10 106"/><path d="M152 100 H168 L176 88 L190 94 M168 100 L176 112 L190 106"/><path d="M100 160 V178 M90 168 L100 180 L110 168 M100 40 V24 M92 32 L100 22 L108 32"/></g></g></g>
             </svg>
           </a>
           <p class="summon-cap">Send the signal</p>
