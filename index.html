@@ -4,408 +4,188 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Venkata Sai Varshith — AI, Systems &amp; Automation</title>
-<meta name="description" content="Venkata Sai Varshith — engineer of AI, systems and automation. City-scale simulation, browser and desktop automation, and tooling that handles real work. Visakhapatnam, India.">
+<meta name="description" content="Venkata Sai Varshith builds AI, automation and infrastructure: a city-scale digital twin, browser and desktop automation engines, and tools for real work. Visakhapatnam, India.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Venkata Sai Varshith">
 <meta property="og:title" content="Venkata Sai Varshith — AI, Systems &amp; Automation">
 <meta property="og:description" content="Six shipped systems, from a city-scale digital twin to browser and desktop automation. 10+ hackathons won.">
 <meta property="og:url" content="https://www.saiv.me/">
 <meta property="og:image" content="https://www.saiv.me/assets/og.jpg">
-<meta property="og:image:width" content="2400">
-<meta property="og:image:height" content="1260">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://www.saiv.me/assets/og.jpg">
-<meta name="theme-color" content="#020403">
+<meta name="theme-color" content="#e4e7eb">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Big+Shoulders+Display:wght@700;800;900&family=Cinzel:wght@500;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Runic&display=swap" rel="stylesheet">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23020403'/%3E%3Cg transform='translate%2832 32%29 scale%28.1%29 translate%28-250 -250%29'%3E%3Cg transform='translate%280 -22%29' fill='none' stroke='%232bff8f' stroke-width='24' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d=%22M 218 153 L 250 112 L 282 153%22/%3E%3Cpolygon points=%22250%2C135 350%2C192 350%2C308 250%2C365 150%2C308 150%2C192%22/%3E%3Ccircle cx=%22250%22 cy=%22250%22 r=%2284%22/%3E%3Cline x1=%22250%22 y1=%22135%22 x2=%22250%22 y2=%22365%22/%3E%3Cline x1=%22150%22 y1=%22192%22 x2=%22350%22 y2=%22308%22/%3E%3Cline x1=%22350%22 y1=%22192%22 x2=%22150%22 y2=%22308%22/%3E%3Cline x1=%22150%22 y1=%22250%22 x2=%22200%22 y2=%22250%22/%3E%3Cline x1=%22300%22 y1=%22250%22 x2=%22350%22 y2=%22250%22/%3E%3Cpolygon points=%22250%2C192 300%2C250 250%2C308 200%2C250%22/%3E%3Cpath d=%22M 250 308 L 192 396 L 222 432%22/%3E%3Cpath d=%22M 250 308 L 308 396 L 278 432%22/%3E%3Cpath d=%22M 208 372 L 250 412 L 292 372%22/%3E%3Cpath d=%22M 150 276 L 76 206 L 52 242%22/%3E%3Cpath d=%22M 150 224 L 76 294 L 52 258%22/%3E%3Cpath d=%22M 350 276 L 424 206 L 448 242%22/%3E%3Cpath d=%22M 350 224 L 424 294 L 448 258%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css">
-<script>
-  document.documentElement.classList.add('js');
-  try { if (sessionStorage.getItem('sv_curtain')) document.documentElement.classList.add('arriving'); } catch (e) {}
-  // failsafe: never trap a visitor behind the loader if a library fails to load
-  setTimeout(function () { var l = document.getElementById('loader'); if (l && !window.__svReady) { l.remove(); document.body.classList.remove('is-loading'); } }, 9000);
-</script>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2315181d'/%3E%3Ccircle cx='22' cy='24' r='6' fill='%233451d1'/%3E%3Ccircle cx='42' cy='24' r='6' fill='%23e2552c'/%3E%3Ccircle cx='22' cy='42' r='6' fill='%230a8f74'/%3E%3Ccircle cx='42' cy='42' r='6' fill='%23c21f5b'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="agentic.css">
+<script>document.documentElement.classList.add('js');</script>
 </head>
-<body class="is-loading">
+<body>
+<a class="skip" href="#main">Skip to content</a>
 
-<!-- shared sigil -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <symbol id="glyph" viewBox="0 0 500 500"><g transform="translate(0 -22)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M 218 153 L 250 112 L 282 153"/><polygon points="250,135 350,192 350,308 250,365 150,308 150,192"/><circle cx="250" cy="250" r="84"/><line x1="250" y1="135" x2="250" y2="365"/><line x1="150" y1="192" x2="350" y2="308"/><line x1="350" y1="192" x2="150" y2="308"/><line x1="150" y1="250" x2="200" y2="250"/><line x1="300" y1="250" x2="350" y2="250"/><polygon points="250,192 300,250 250,308 200,250"/><path d="M 250 308 L 192 396 L 222 432"/><path d="M 250 308 L 308 396 L 278 432"/><path d="M 208 372 L 250 412 L 292 372"/><path d="M 150 276 L 76 206 L 52 242"/><path d="M 150 224 L 76 294 L 52 258"/><path d="M 350 276 L 424 206 L 448 242"/><path d="M 350 224 L 424 294 L 448 258"/></g></symbol>
-    <symbol id="sig" viewBox="0 0 64 64">
-      <circle cx="32" cy="32" r="29" fill="none" stroke="#2bff8f" stroke-opacity=".55" stroke-width="1.5"/>
-      <circle cx="32" cy="32" r="24.5" fill="none" stroke="#2bff8f" stroke-opacity=".25" stroke-width="1" stroke-dasharray="1 3"/>
-      <g transform="translate(32 32) scale(.085) translate(-250 -250)"><g transform="translate(0 -22)" fill="none" stroke="#2bff8f" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><path d="M 218 153 L 250 112 L 282 153"/><polygon points="250,135 350,192 350,308 250,365 150,308 150,192"/><circle cx="250" cy="250" r="84"/><line x1="250" y1="135" x2="250" y2="365"/><line x1="150" y1="192" x2="350" y2="308"/><line x1="350" y1="192" x2="150" y2="308"/><line x1="150" y1="250" x2="200" y2="250"/><line x1="300" y1="250" x2="350" y2="250"/><polygon points="250,192 300,250 250,308 200,250"/><path d="M 250 308 L 192 396 L 222 432"/><path d="M 250 308 L 308 396 L 278 432"/><path d="M 208 372 L 250 412 L 292 372"/><path d="M 150 276 L 76 206 L 52 242"/><path d="M 150 224 L 76 294 L 52 258"/><path d="M 350 276 L 424 206 L 448 242"/><path d="M 350 224 L 424 294 L 448 258"/></g></g>
-    </symbol>
-  </defs>
-</svg>
-
-<div class="loader" id="loader">
-  <video id="loadVid" class="loader-vid" muted playsinline preload="auto" poster="assets/loader-poster.jpg" aria-hidden="true"><source src="assets/loader.mp4" type="video/mp4"></video>
-  <div class="loader-shade"></div>
-  <div class="loader-flash"></div>
-  <div class="loader-core">
-    <p class="loader-tag">Loading<span id="lt">Waking the Sentinels</span></p>
-    <div class="loader-sigil">
-      <svg viewBox="0 0 400 400">
-        <defs><path id="lrp" d="M200,200 m-176,0 a176,176 0 1,1 352,0 a176,176 0 1,1 -352,0"/></defs>
-        <circle cx="200" cy="200" r="196" fill="none" stroke="#2bff8f" stroke-opacity=".22"/>
-        <circle class="draw" cx="200" cy="200" r="196" fill="none" stroke="#2bff8f" stroke-width="2.4" stroke-dasharray="1232" stroke-dashoffset="1232" transform="rotate(-90 200 200)"/>
-        <g class="spin"><text font-family="JetBrains Mono, monospace" font-size="15" fill="#2bff8f" fill-opacity=".8" letter-spacing="6"><textPath href="#lrp" textLength="1100" lengthAdjust="spacing">VENKATA SAI VARSHITH · AI · SYSTEMS · AUTOMATION · VISAKHAPATNAM · DOOMSDAY · </textPath></text></g>
-        <g class="spin2"><circle cx="200" cy="200" r="138" fill="none" stroke="#8dffc0" stroke-opacity=".35" stroke-dasharray="2 9"/><path d="M200 62 L338 200 L200 338 L62 200 Z" fill="none" stroke="#2bff8f" stroke-opacity=".45"/></g>
-        <circle cx="200" cy="200" r="96" fill="rgba(43,255,143,.05)" stroke="#2bff8f" stroke-opacity=".5"/>
-        <g transform="translate(200 200) scale(.46) translate(-250 -250)"><g transform="translate(0 -22)" fill="none" stroke="#8dffc0" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path class="dag" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" d="M 218 153 L 250 112 L 282 153"/><polygon class="dag" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" points="250,135 350,192 350,308 250,365 150,308 150,192"/><circle class="dag" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" cx="250" cy="250" r="84"/><line class="dag" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" x1="250" y1="135" x2="250" y2="365"/><line class="dag" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" x1="150" y1="192" x2="350" y2="308"/><line class="dag" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" x1="350" y1="192" x2="150" y2="308"/><line class="dag" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" x1="150" y1="250" x2="200" y2="250"/><line class="dag" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" x1="300" y1="250" x2="350" y2="250"/><polygon class="dag" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" points="250,192 300,250 250,308 200,250"/><path class="dag" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" d="M 250 308 L 192 396 L 222 432"/><path class="dag" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" d="M 250 308 L 308 396 L 278 432"/><path class="dag" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" d="M 208 372 L 250 412 L 292 372"/><path class="dag" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" d="M 150 276 L 76 206 L 52 242"/><path class="dag" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" d="M 150 224 L 76 294 L 52 258"/><path class="dag" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" d="M 350 276 L 424 206 L 448 242"/><path class="dag" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" d="M 350 224 L 424 294 L 448 258"/></g></g>
-      </svg>
-    </div>
-    <p class="loader-count"><span id="lc">0</span><small>%</small></p>
-    <button type="button" class="loader-sound" id="loadSound" aria-label="Toggle sound">Sound on</button>
-    <button type="button" class="loader-skip" id="loadSkip">Skip</button>
-  </div>
-</div>
-<div class="curtain" aria-hidden="true">
-  <div class="gate l"></div><div class="gate r"></div><span class="seam"></span>
-  <svg class="csig"><use href="#sig"/></svg>
-</div>
-<div class="progress" aria-hidden="true"></div>
-<div class="cursor" aria-hidden="true"><i></i><b></b></div>
-<canvas id="embers" aria-hidden="true"></canvas>
-<div class="scan" aria-hidden="true"></div>
-<div class="vignette" aria-hidden="true"></div>
-<div class="grain" aria-hidden="true"></div>
-
-<header class="nav" id="nav">
-  <a class="nav-mark" href="#top" aria-label="Back to top"><svg class="sig"><use href="#sig"/></svg><span>V. S. <em>Varshith</em></span></a>
-  <nav class="nav-links" aria-label="Sections">
-    <a href="#work">Work</a>
-    <a href="#campaigns">Experience</a>
-    <a href="#arsenal">Skills</a>
-    <a href="#trials">Contests</a>
-    <a href="#portrait">About</a>
-    <a href="#contact">Contact</a>
+<header class="top">
+  <a class="brand" href="#top">V. S. Varshith</a>
+  <nav class="links" aria-label="Sections">
+    <a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contests">Contests</a><a href="#about">About</a><a href="#contact">Contact</a>
   </nav>
-  <div class="nav-end clocks"><span>IST <b data-clock="Asia/Kolkata">--:--</b></span><span>UTC <b data-clock="UTC">--:--</b></span></div>
-  <button class="nav-btn" id="menuBtn" aria-label="Open menu">Menu</button>
+  <p class="pill"><i></i><span id="buildStatus">Starting the crew</span></p>
 </header>
-<div class="menu" id="menu" aria-label="Menu">
-  <button class="menu-close" id="menuClose">Close ✕</button>
-  <a href="#work"><span>Work</span></a>
-  <a href="#campaigns"><span>Experience</span></a>
-  <a href="#arsenal"><span>Skills</span></a>
-  <a href="#trials"><span>Contests</span></a>
-  <a href="#portrait"><span>About</span></a>
-  <a href="#contact"><span>Contact</span></a>
-</div>
 
-<main id="top">
+<aside class="crew" id="crew" aria-label="Build activity">
+  <div class="crew-head">
+    <h2>Live build</h2>
+    <span id="buildPct">0%</span>
+    <div class="bar"><i id="buildBar"></i></div>
+    <button class="crew-toggle" id="crewToggle" aria-expanded="false" aria-controls="crew">Show crew</button>
+  </div>
+  <p class="ticker" id="ticker" aria-hidden="true"></p>
+  <ul class="roster" id="roster"></ul>
+  <ol class="log" id="log" aria-label="Build log"></ol>
+  <div class="crew-ctl">
+    <button id="skipBuild">Finish now</button>
+    <button data-replay>Replay build</button>
+  </div>
+</aside>
+<div class="cursors" id="cursors" aria-hidden="true"></div>
 
-  <!-- ═════════════ hero ═════════════ -->
-  <section class="hero" aria-label="Introduction">
-    <div class="hero-stage">
-      <div class="hero-bg" id="heroBg"><div class="bg-in"><img id="heroImg" src="assets/doom-hero-1920.jpg" srcset="assets/doom-hero-1920.jpg 1920w, assets/doom-hero-3840.jpg 3840w" sizes="100vw" alt="" fetchpriority="high">
-        <img id="heroImg2" src="assets/doom-eyes.jpg" alt=""></div></div>
-      <div class="hero-scrim"></div>
-      <div class="hero-beam"></div>
+<main id="main" class="canvas">
 
-      <h1 class="hero-title" id="heroTitle" aria-label="Venkata Sai Varshith">
-        <span class="line l1"><span class="inner" data-t="Venkata Sai">Venkata Sai</span></span>
-        <span class="line l2"><span class="inner" data-t="Varshith">Varshith</span></span>
-      </h1>
-      <div class="hero-ui" id="heroUi">
-        <div class="hero-hud">
-        <span><b>Visakhapatnam</b>, India</span>
-        
-      </div>
-      <p class="hero-dek rv">I build <strong>AI, automation and infrastructure</strong> that keeps running when conditions turn hostile: city-scale simulation, engines that drive other software, tools for real work.</p>
-      <div class="hero-count rv">Doomsday in<b id="cd">--</b></div>
-      <div class="hero-cue rv"><span>Scroll</span><i></i></div>
-      </div>
-      <div class="flash" id="flash"></div>
-    </div>
+  <section class="sec hero" id="top" data-sec="Hero">
+    <p class="brief" data-b="stream" data-agent="planner" data-label="the brief">Brief: a portfolio for an engineer who builds AI, automation and infrastructure. Show six shipped systems, live contest stats, and one clear way to get in touch.</p>
+    <h1 class="name" data-b="type" data-style="display type: Bricolage Grotesque 800, set tight">Venkata Sai Varshith</h1>
+    <p class="role" data-b="type">AI, systems and automation engineer in Visakhapatnam</p>
+    <p class="dek" data-b="stream">I build software that does real work: a city-scale digital twin, engines that drive other apps, and tools that read the documents nobody wants to read. Watch a crew of agents assemble this page the way my own pipelines ship code.</p>
+    <div class="cta" data-b="place" data-label="calls to action"><a class="btn" href="#work">See the work</a><a class="btn ghost" href="#contact">Get in touch</a></div>
+    <ul class="facts" data-b="place" data-label="key facts">
+      <li><b>6</b><span>systems shipped</span></li>
+      <li><b>10+</b><span>hackathons won</span></li>
+      <li><b data-stat="leetcode.totalSolved">538</b><span>LeetCode problems solved</span></li>
+      <li><b>100+</b><span>members upskilled</span></li>
+    </ul>
   </section>
 
-  <!-- ═════════════ decree ═════════════ -->
-  <section class="decree" id="manifesto">
-    <div class="decree-fig" aria-hidden="true"><img src="assets/doom-glass.jpg" alt="" loading="lazy"></div>
-    <div class="runes-bg" aria-hidden="true"><svg class="gl" viewBox="0 0 200 200" aria-hidden="true"><use href="#glyph"/></svg></div>
-    <div class="wrap">
-      <span class="mark"><svg class="gl" viewBox="0 0 200 200" aria-hidden="true"><use href="#glyph"/></svg></span>
-      <p class="decree-quote" id="credo">I build systems that ship — not prototypes that collect <em>stars.</em></p>
-      <div class="decree-foot" data-fade>
-        <p class="lead">Most of what I make sits somewhere between AI, systems and automation: things that drive other software, model infrastructure, or read documents nobody wants to read.</p>
-        <p>I learn by building, and the pieces on this page are how I got here. I move fast on new tooling, but I still build foundations from scratch when it matters.</p>
-      </div>
+  <section class="sec work" id="work" data-sec="Work">
+    <div class="sec-head">
+      <h2 data-b="type">Six systems, all running</h2>
+      <p class="lede" data-b="stream">Every screenshot comes from the running app. Open a project to see how it was built.</p>
     </div>
-  </section>
-  <section class="mq" aria-hidden="true" id="mq">
-    <div class="mq-track">
-      <div class="mq-group">
-        <span class="mq-item fill">Artificial Intelligence</span><i class="mq-star"><svg class="gl" viewBox="0 0 200 200" aria-hidden="true"><use href="#glyph"/></svg></i>
-        <span class="mq-item">Browser Automation</span><i class="mq-star"><svg class="gl" viewBox="0 0 200 200" aria-hidden="true"><use href="#glyph"/></svg></i>
-        <span class="mq-item fill">Digital Twins</span><i class="mq-star"><svg class="gl" viewBox="0 0 200 200" aria-hidden="true"><use href="#glyph"/></svg></i>
-        <span class="mq-item">Desktop Automation</span><i class="mq-star"><svg class="gl" viewBox="0 0 200 200" aria-hidden="true"><use href="#glyph"/></svg></i>
-        <span class="mq-item fill">Infrastructure</span><i class="mq-star"><svg class="gl" viewBox="0 0 200 200" aria-hidden="true"><use href="#glyph"/></svg></i>
-        <span class="mq-item">Machine Learning</span><i class="mq-star"><svg class="gl" viewBox="0 0 200 200" aria-hidden="true"><use href="#glyph"/></svg></i>
-      </div>
-    </div>
+    <div class="grid" id="grid"></div>
+    <h3 class="sub" data-b="type">More from the workbench</h3>
+    <ul class="bench" id="bench">
+      <li data-b="place" data-label="AI PII Detector"><a href="https://github.com/Varshith07827/AI-PII-Detector" target="_blank" rel="noopener"><b>AI PII Detector</b><span>Python, Flask, React</span><p>Finds sensitive information before it becomes a problem: regex and optional spaCy detection with Luhn-checked cards, risk scoring against GDPR, DPDP, HIPAA and PCI DSS, and masking.</p></a></li>
+      <li data-b="place" data-label="Glyph Studio"><a href="https://github.com/Varshith07827/Glyphs" target="_blank" rel="noopener"><b>Glyph Studio</b><span>Kotlin, Android</span><p>LED editor, battery indicator and charging effects for the Nothing Phone (3a) Glyph Interface, with per-LED brightness across all 36 LEDs.</p></a></li>
+      <li data-b="place" data-label="eBPF Insight"><a href="https://github.com/Varshith07827/ebpf" target="_blank" rel="noopener"><b>eBPF Insight</b><span>C, Go</span><p>Attributes latency to the specific process responsible by correlating kernel events. In progress: the scheduler and CPU-accounting slice works.</p></a></li>
+      <li data-b="place" data-label="Keynote"><a href="https://github.com/Varshith07827/Keynote" target="_blank" rel="noopener"><b>Keynote</b><span>TypeScript, Skia</span><p>Typography wallpaper editor for Android and iOS: grab the lettering and it bends, with interactive deformation on a Skia canvas.</p></a></li>
+    </ul>
   </section>
 
-  <!-- ═════════════ archive ═════════════ -->
-  <section class="archive" id="work" aria-labelledby="work-h">
-    <div class="wrap archive-head">
-      <div class="sec-head" style="margin-bottom:0">
-        <div>
-          <span class="mark"><svg class="gl" viewBox="0 0 200 200" aria-hidden="true"><use href="#glyph"/></svg></span>
-          <h2 class="h2" id="work-h" data-split>Six systems. Every one runs.</h2>
+  <section class="sec xp" id="experience" data-sec="Experience">
+    <div class="sec-head"><h2 data-b="type">Where I have worked</h2></div>
+    <ol class="jobs">
+      <li class="job" data-b="place" data-label="BrainyMed role">
+        <p class="when">Sep 2025 to now</p>
+        <div><h3>BrainyMed</h3><p class="what">Software Engineering Intern, remote</p>
+          <ul>
+            <li>Built end-to-end workflow automations with Playwright, Selenium and n8n, eliminating hundreds of hours of manual processing across client operations.</li>
+            <li>Designed and deployed Python automation pipelines for real product workflows in a fully remote, cross-timezone team.</li>
+            <li>Shipped production automation features autonomously: scoped, built, tested and delivered with minimal supervision.</li>
+          </ul></div>
+      </li>
+      <li class="job" data-b="place" data-label="Novus Club role">
+        <p class="when">Feb 2025 to now</p>
+        <div><h3>Novus Club</h3><p class="what">Co-founder and Technical Lead, AI/ML and Data Science</p>
+          <ul>
+            <li>Co-founded the club from zero to an active community of 100+ members, running 10+ college hackathons and one national inter-college hackathon with participants from the IITs.</li>
+            <li>Lead the AI/ML and data science division, shifting the culture from slide decks to shipped projects.</li>
+            <li>Run weekly technical sessions on Python, ML, model deployment and modern AI tooling.</li>
+            <li>Partnered with global platforms including Perplexity, via Comet, as Campus Partner.</li>
+          </ul></div>
+      </li>
+      <li class="job" data-b="place" data-label="VaultOfCodes role">
+        <p class="when">Jun to Jul 2025</p>
+        <div><h3>VaultOfCodes</h3><p class="what">Python Programming Intern</p>
+          <ul>
+            <li>Wrote modular Python and integrated APIs into application features.</li>
+            <li>Ran code reviews that cut post-deployment bugs by 25%, delivering with a remote team two weeks ahead of schedule.</li>
+          </ul></div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="sec skills" id="skills" data-sec="Skills">
+    <div class="sec-head"><h2 data-b="type">The toolkit</h2><p class="lede" data-b="stream">Kept deliberately small, and sharpened by use.</p></div>
+    <ul class="tiles">
+      <li data-b="place" data-label="AI/ML tools"><h3>AI / ML</h3><p>TensorFlow, OpenCV, YOLO, LangChain, spaCy, LLMs, prompt engineering, NLP</p></li>
+      <li data-b="place" data-label="automation tools"><h3>Automation</h3><p>Playwright, Selenium, n8n, Windows UI Automation, webhooks, schedulers, retries</p></li>
+      <li data-b="place" data-label="backend tools"><h3>Backend</h3><p>FastAPI, Flask, Node.js, Express, REST APIs, SQLAlchemy, auth and RBAC</p></li>
+      <li data-b="place" data-label="frontend tools"><h3>Frontend</h3><p>React, TypeScript, JavaScript, Zustand, Tailwind, Cesium / Resium, PWA</p></li>
+      <li data-b="place" data-label="data tools"><h3>Data</h3><p>Python, pandas, matplotlib, NetworkX, SQL, SQLite, MongoDB, Supabase, OpenStreetMap / Overpass</p></li>
+      <li data-b="place" data-label="tooling"><h3>Tooling</h3><p>Git, Cursor, Claude Code, v0, Bolt, multithreading, testing, deployment</p></li>
+      <li data-b="place" data-label="where ideas start"><h3>Where ideas start</h3><p>Observation, situations, environment</p></li>
+      <li data-b="place" data-label="interests"><h3>Interests</h3><p>Loads of free AI tools, computers and machines</p></li>
+    </ul>
+  </section>
+
+  <section class="sec contests" id="contests" data-sec="Contests">
+    <div class="sec-head"><h2 data-b="type">Problems solved against the clock</h2><p class="lede" data-b="stream">Pulled from LeetCode and CodeChef every time the page builds.</p></div>
+    <div class="board" data-b="fetch" data-fetch="stats" data-label="contest stats">
+      <div class="plat">
+        <h3>LeetCode</h3>
+        <p class="big" data-stat="leetcode.totalSolved">538</p><p class="cap">problems solved</p>
+        <dl><div><dt>Rating</dt><dd data-stat="leetcode.contestRating">1880</dd></div><div><dt>Peak</dt><dd data-stat="leetcode.maxContestRating">1880</dd></div><div><dt>Contests</dt><dd data-stat="leetcode.contestsAttended">23</dd></div></dl>
+        <div class="split" aria-label="Easy, medium and hard split">
+          <i class="e" id="sp-e" style="flex:258"></i><i class="m" id="sp-m" style="flex:211"></i><i class="h" id="sp-h" style="flex:69"></i>
         </div>
-        <p class="sec-note" data-fade>Each one is captured running. Scroll sideways through them, then open any project for the full account.</p>
+        <p class="legend"><span>Easy <b data-stat="leetcode.easySolved">258</b></span><span>Medium <b data-stat="leetcode.mediumSolved">211</b></span><span>Hard <b data-stat="leetcode.hardSolved">69</b></span></p>
       </div>
-    </div>
-    <div class="rail-wrap stage" id="rail">
-      <div class="stage-list" id="stageList"></div>
-      <div class="stage-view" id="workList"></div>
-      <div class="rail-hud"><span>Project <b id="railNo">01</b> of 6</span><span class="rail-bar"><i id="railBar"></i></span><span>Keep scrolling</span></div>
-    </div>
-    <div class="wrap vault">
-      <h3 data-fade>More from the vault</h3>
-      <ul class="vault-list" data-stagger>
-        <li><a class="vault-item" href="https://github.com/Varshith07827/AI-PII-Detector" target="_blank" rel="noopener"><b>AI PII Detector <em>↗</em></b><span>Python · Flask · React</span><p>Finds sensitive information before it becomes a problem: regex and optional spaCy detection with Luhn-checked cards, risk scoring against GDPR, DPDP, HIPAA and PCI DSS, and masking, in a React workspace over Flask.</p></a></li>
-        <li><a class="vault-item" href="https://github.com/Varshith07827/Glyphs" target="_blank" rel="noopener"><b>Glyph Studio <em>↗</em></b><span>Kotlin · Android</span><p>LED editor, battery indicator and charging effects for the Nothing Phone (3a) Glyph Interface — per-LED brightness across all 36 LEDs.</p></a></li>
-        <li><a class="vault-item" href="https://github.com/Varshith07827/ebpf" target="_blank" rel="noopener"><b>eBPF Insight <em>↗</em></b><span>C · Go</span><p>Attributes latency to the specific process responsible by correlating kernel events. In progress: the scheduler and CPU-accounting slice works.</p></a></li>
-        <li><a class="vault-item" href="https://github.com/Varshith07827/Keynote" target="_blank" rel="noopener"><b>Keynote <em>↗</em></b><span>TypeScript · Skia</span><p>Typography wallpaper editor for Android and iOS: grab the lettering and it bends. Interactive deformation on a Skia canvas.</p></a></li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- ═════════════ campaigns ═════════════ -->
-  <section class="sec campaigns" id="campaigns" aria-labelledby="par-h">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <span class="mark"><svg class="gl" viewBox="0 0 200 200" aria-hidden="true"><use href="#glyph"/></svg></span>
-          <h2 class="h2" id="par-h" data-split>Where I have worked</h2>
-        </div>
-      </div>
-      <div class="tl" id="tl">
-        <div class="tl-line"><i id="tlBar"></i></div>
-        <ol>
-          <li class="job">
-            <div>
-              <p class="job-when">September 2025 — present</p>
-              <h3 class="job-org">BrainyMed</h3>
-              <p class="job-role">Software Engineering Intern · Remote</p>
-            </div>
-            <ul>
-              <li>Built end-to-end workflow automations with Playwright, Selenium and n8n, eliminating hundreds of hours of manual processing across client operations.</li>
-              <li>Designed and deployed Python automation pipelines for real product workflows in a fully remote, cross-timezone team.</li>
-              <li>Shipped production automation features autonomously — scoped, built, tested and delivered with minimal supervision.</li>
-            </ul>
-          </li>
-          <li class="job">
-            <div>
-              <p class="job-when">February 2025 — present</p>
-              <h3 class="job-org">Novus Club</h3>
-              <p class="job-role">Co-founder · Technical Lead, AI/ML &amp; Data Science</p>
-            </div>
-            <ul>
-              <li>Co-founded the club from zero to an active community of 100+ members, running 10+ college hackathons and one national inter-college hackathon with participants from the IITs.</li>
-              <li>Lead the AI/ML and data science division, shifting the culture from slide decks to shipped projects.</li>
-              <li>Run weekly technical sessions on Python, ML, model deployment and modern AI tooling.</li>
-              <li>Partnered with global platforms including Perplexity, via Comet, as Campus Partner.</li>
-            </ul>
-          </li>
-          <li class="job">
-            <div>
-              <p class="job-when">June — July 2025</p>
-              <h3 class="job-org">VaultOfCodes</h3>
-              <p class="job-role">Python Programming Intern</p>
-            </div>
-            <ul>
-              <li>Wrote modular Python and integrated APIs into application features.</li>
-              <li>Ran code reviews that cut post-deployment bugs by 25%, delivering with a remote team two weeks ahead of schedule.</li>
-            </ul>
-          </li>
-        </ol>
+      <div class="plat">
+        <h3>CodeChef <span id="cc-stars">★★★★★</span></h3>
+        <p class="big" data-stat="codechef.currentRating">2017</p><p class="cap">current rating</p>
+        <dl><div><dt>Peak</dt><dd data-stat="codechef.highestRating">2192</dd></div><div><dt>Contests</dt><dd data-stat="codechef.contestsAttended">9</dd></div></dl>
+        <p class="recent">Latest: <span id="mrc">LeetCode Weekly Contest 529, rank 987</span></p>
+        <p class="profiles"><a href="https://leetcode.com/u/Vince7827/" target="_blank" rel="noopener">LeetCode ↗</a><a href="https://www.codechef.com/users/vince7827" target="_blank" rel="noopener">CodeChef ↗</a><a href="https://www.geeksforgeeks.org/profile/alonewalker07827" target="_blank" rel="noopener">GeeksforGeeks ↗</a><a href="https://www.hackerrank.com/profile/alonewalker07827" target="_blank" rel="noopener">HackerRank ↗</a></p>
       </div>
     </div>
   </section>
 
-  <!-- ═════════════ arsenal ═════════════ -->
-  <section class="sec" id="arsenal" aria-labelledby="met-h">
-    <div class="wrap">
-      <div class="arsenal-head">
-        <span class="mark"><svg class="gl" viewBox="0 0 200 200" aria-hidden="true"><use href="#glyph"/></svg></span>
-        <h2 class="h2" id="met-h" data-split>The toolkit</h2>
-        <p data-fade>Kept deliberately small, and sharpened by use.</p>
-      </div>
-      <ol class="plates" data-stagger>
-        <li class="plate"><span class="rn"><svg class="gl" viewBox="0 0 200 200" aria-hidden="true"><use href="#glyph"/></svg></span><h3>AI / ML</h3><p>TensorFlow · OpenCV · YOLO · LangChain · spaCy · LLMs · prompt engineering · NLP</p></li>
-        <li class="plate"><span class="rn"><svg class="gl" viewBox="0 0 200 200" aria-hidden="true"><use href="#glyph"/></svg></span><h3>Automation</h3><p>Playwright · Selenium · n8n · Windows UI Automation · webhooks · schedulers · retries</p></li>
-        <li class="plate"><span class="rn"><svg class="gl" viewBox="0 0 200 200" aria-hidden="true"><use href="#glyph"/></svg></span><h3>Backend</h3><p>FastAPI · Flask · Node.js · Express · REST APIs · SQLAlchemy · auth &amp; RBAC</p></li>
-        <li class="plate"><span class="rn"><svg class="gl" viewBox="0 0 200 200" aria-hidden="true"><use href="#glyph"/></svg></span><h3>Frontend</h3><p>React · TypeScript · JavaScript · Zustand · Tailwind · Cesium / Resium · PWA</p></li>
-        <li class="plate"><span class="rn"><svg class="gl" viewBox="0 0 200 200" aria-hidden="true"><use href="#glyph"/></svg></span><h3>Data</h3><p>Python · pandas · matplotlib · NetworkX · SQL · SQLite · MongoDB · Supabase · OpenStreetMap / Overpass</p></li>
-        <li class="plate"><span class="rn"><svg class="gl" viewBox="0 0 200 200" aria-hidden="true"><use href="#glyph"/></svg></span><h3>Tooling</h3><p>Git · Cursor · Claude Code · v0 · Bolt · multithreading · testing · deployment</p></li>
-        <li class="plate"><span class="rn"><svg class="gl" viewBox="0 0 200 200" aria-hidden="true"><use href="#glyph"/></svg></span><h3>Where ideas start</h3><p>Observation · situations · environment</p></li>
-        <li class="plate"><span class="rn"><svg class="gl" viewBox="0 0 200 200" aria-hidden="true"><use href="#glyph"/></svg></span><h3>Interests</h3><p>Loads of free AI tools · computers &amp; machines</p></li>
-      </ol>
+  <section class="sec numbers" id="numbers" data-sec="Numbers">
+    <div class="sec-head"><h2 data-b="type">Proof, in numbers</h2></div>
+    <ul class="nums">
+      <li><p><b data-b="count" data-label="hackathons won">10</b>+</p><span>hackathons won</span></li>
+      <li><p><b data-b="count" data-label="hackathons organised">10</b>+</p><span>hackathons organised</span></li>
+      <li><p><b data-b="count" data-label="members upskilled">100</b>+</p><span>members upskilled</span></li>
+      <li><p><b data-b="count" data-label="systems shipped">6</b></p><span>systems shipped above</span></li>
+    </ul>
+  </section>
+
+  <section class="sec about" id="about" data-sec="About">
+    <div class="sec-head"><h2 data-b="type">An engineer who learns by building</h2></div>
+    <div class="about-body">
+      <p data-b="stream">I’m a dual-degree student, doing a B.Tech in Computer Science at GVPCDPGC and a B.Sc in Data Science and Programming at IIT Madras, and I intern remotely as a software engineer at BrainyMed, where the work is workflow automation and end-to-end systems.</p>
+      <p data-b="stream">Visakhapatnam is home. The aim is simple: build things that are useful the day they ship, and keep them useful after.</p>
     </div>
   </section>
 
-  <!-- ═════════════ trials ═════════════ -->
-  <section class="sec trials" id="trials" aria-labelledby="ep-h">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <span class="mark"><svg class="gl" viewBox="0 0 200 200" aria-hidden="true"><use href="#glyph"/></svg></span>
-          <h2 class="h2" id="ep-h" data-split>Problems solved against the clock</h2>
-        </div>
-        <p class="sec-note" data-fade>The other side of building systems. Figures below are pulled live from LeetCode and CodeChef.</p>
-      </div>
-
-      <article class="hud" data-fade>
-        <header class="hud-head">
-          <h3>Competitive<br>programming</h3>
-          <p>Ratings, volume and the latest contest — as recorded.</p>
-        </header>
-        <div class="ledger">
-          <div>
-            <p class="k">LeetCode</p>
-            <p class="big" data-stat="leetcode.totalSolved">538</p>
-            <p class="cap">problems solved</p>
-            <div class="pairs">
-              <div><p class="n" data-stat="leetcode.contestRating">1880</p><p class="l">rating</p></div>
-              <div><p class="n" data-stat="leetcode.maxContestRating">1880</p><p class="l">peak</p></div>
-              <div><p class="n" data-stat="leetcode.contestsAttended">23</p><p class="l">contests</p></div>
-            </div>
-          </div>
-          <div>
-            <p class="k">CodeChef <span id="cc-stars">★★★★★</span></p>
-            <p class="big" data-stat="codechef.currentRating">2017</p>
-            <p class="cap">current rating</p>
-            <div class="pairs">
-              <div><p class="n" data-stat="codechef.highestRating">2192</p><p class="l">peak</p></div>
-              <div><p class="n" data-stat="codechef.contestsAttended">9</p><p class="l">contests</p></div>
-            </div>
-          </div>
-          <div>
-            <p class="k">Most recent contest</p>
-            <p class="recent" id="mrc-title">LeetCode · Weekly Contest 529</p>
-            <p class="cap" id="mrc-meta">22 Nov 2026 · rank 987</p>
-          </div>
-        </div>
-
-        <div class="gauges" id="gauges">
-          <div class="gauge" data-k="easySolved"><div class="gauge-dial"><svg viewBox="0 0 100 100"><circle class="tick" cx="50" cy="50" r="47"/><circle class="trk" cx="50" cy="50" r="40"/><circle class="arc" cx="50" cy="50" r="40" pathLength="100" data-pct="48"/></svg><b>258</b></div><p class="gl">Easy</p></div>
-          <div class="gauge" data-k="mediumSolved"><div class="gauge-dial"><svg viewBox="0 0 100 100"><circle class="tick" cx="50" cy="50" r="47"/><circle class="trk" cx="50" cy="50" r="40"/><circle class="arc" cx="50" cy="50" r="40" pathLength="100" data-pct="39"/></svg><b>211</b></div><p class="gl">Medium</p></div>
-          <div class="gauge" data-k="hardSolved"><div class="gauge-dial"><svg viewBox="0 0 100 100"><circle class="tick" cx="50" cy="50" r="47"/><circle class="trk" cx="50" cy="50" r="40"/><circle class="arc" cx="50" cy="50" r="40" pathLength="100" data-pct="13"/></svg><b>69</b></div><p class="gl">Hard</p></div>
-        </div>
-        <p class="updated" id="stats-updated"></p>
-
-        <div class="hud-foot">
-          <div>
-            <h4>Contests by platform</h4>
-            <div class="split"><i id="cbp-lc-bar" style="width:72%"></i><i id="cbp-cc-bar" style="width:28%"></i></div>
-            <div class="leader"><b>LeetCode</b><i></i><span id="cbp-lc-count">23</span></div>
-            <div class="leader" style="margin-top:.6rem"><b>CodeChef</b><i></i><span id="cbp-cc-count">9</span></div>
-          </div>
-          <div>
-            <h4>Profiles</h4>
-            <ul class="profiles">
-              <li><a href="https://leetcode.com/u/Vince7827/" target="_blank" rel="noopener"><div class="leader"><b>LeetCode ↗</b><i></i><span id="tile-lc-meta">1880 · 23 contests</span></div></a></li>
-              <li><a href="https://www.codechef.com/users/vince7827" target="_blank" rel="noopener"><div class="leader"><b>CodeChef ↗</b><i></i><span id="tile-cc-meta">5★ · 2017 · 9 contests</span></div></a></li>
-              <li><a href="https://www.geeksforgeeks.org/profile/alonewalker07827" target="_blank" rel="noopener"><div class="leader"><b>GeeksforGeeks ↗</b><i></i><span>Profile</span></div></a></li>
-              <li><a href="https://www.hackerrank.com/profile/alonewalker07827" target="_blank" rel="noopener"><div class="leader"><b>HackerRank ↗</b><i></i><span>5★ · 308 problems</span></div></a></li>
-            </ul>
-          </div>
-        </div>
-      </article>
-    </div>
+  <section class="sec contact" id="contact" data-sec="Contact">
+    <h2 data-b="type">Bring me a problem worth solving</h2>
+    <p class="lede" data-b="stream">A workflow that eats hours, a system that has to survive failure, a document nobody wants to read. Write to me.</p>
+    <a class="btn big" data-b="place" data-label="email button" href="mailto:sandakavarshith@gmail.com">sandakavarshith@gmail.com</a>
+    <ul class="contacts" data-b="place" data-label="profile links">
+      <li><a href="https://github.com/Varshith07827" target="_blank" rel="noopener">GitHub ↗</a></li>
+      <li><a href="https://www.linkedin.com/in/saivarshith-" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+      <li><a href="https://drive.google.com/file/d/1TyIl5IZtQ8gXd5CH3LH8my7f1z_xphY0/view?usp=sharing" target="_blank" rel="noopener">Résumé ↗</a></li>
+      <li><a href="tel:+917981149423">+91 79811 49423</a></li>
+    </ul>
   </section>
 
-  <!-- ═════════════ conquests ═════════════ -->
-  <section class="sec" id="palmares" aria-labelledby="pal-h" style="padding-top:0">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <span class="mark"><svg class="gl" viewBox="0 0 200 200" aria-hidden="true"><use href="#glyph"/></svg></span>
-          <h2 class="h2" id="pal-h" data-split>Proof, in numbers</h2>
-        </div>
-      </div>
-      <ul class="conq" data-stagger>
-        <li><p class="n"><span data-count="10">10</span><sup>+</sup></p><p class="l">hackathons won</p></li>
-        <li><p class="n"><span data-count="10">10</span><sup>+</sup></p><p class="l">hackathons organised</p></li>
-        <li><p class="n"><span data-count="100">100</span><sup>+</sup></p><p class="l">members upskilled</p></li>
-        <li><p class="n"><span data-count="6">6</span></p><p class="l">systems shipped above</p></li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- ═════════════ portrait ═════════════ -->
-  <section class="sec" id="portrait" aria-labelledby="por-h">
-    <div class="wrap portrait">
-      <figure class="face" data-fade aria-hidden="true">
-        <div class="face-in"><img src="assets/doom-profile.jpg" alt="" loading="lazy"><i class="br a"></i><i class="br b"></i></div>
-        <figcaption>File V·S·V — subject at rest</figcaption>
-      </figure>
-      <div>
-        <span class="mark"><svg class="gl" viewBox="0 0 200 200" aria-hidden="true"><use href="#glyph"/></svg></span>
-        <h2 class="sr" id="por-h">About</h2>
-        <p class="pull" data-split>An engineer who learns by building.</p>
-        <div class="prose" data-fade>
-          <p>I’m a dual-degree student — B.Tech in Computer Science at GVPCDPGC and B.Sc in Data Science &amp; Programming at IIT Madras — currently interning remotely as a software engineer at BrainyMed, where the work is workflow automation and end-to-end systems.</p>
-          <p>Visakhapatnam is home. The aim is simple: build things that are useful the day they ship, and keep them useful after.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═════════════ audience ═════════════ -->
-  <section class="sec audience" id="contact" aria-labelledby="con-h">
-    <div class="aud-bg" aria-hidden="true"><img src="assets/doom-silhouette.jpg" alt="" loading="lazy"></div>
-    <div class="wrap">
-      <span class="mark"><svg class="gl" viewBox="0 0 200 200" aria-hidden="true"><use href="#glyph"/></svg></span>
-      <div class="corr">
-        <div>
-          <h2 class="sign" id="con-h" data-split>Build something useful.</h2>
-          <p class="letter" data-fade>Bring me a problem worth solving: a workflow that eats hours, a system that has to survive failure, a document nobody wants to read.</p>
-        </div>
-        <div data-fade>
-          <a class="summon" href="mailto:sandakavarshith@gmail.com" aria-label="Write an email" data-cursor="Write">
-            <svg viewBox="0 0 200 200" aria-hidden="true">
-              <defs><path id="sumPath" d="M100,100 m-84,0 a84,84 0 1,1 168,0 a84,84 0 1,1 -168,0"/>
-                <radialGradient id="sm" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#8dffc0"/><stop offset=".5" stop-color="#1f6b3e"/><stop offset="1" stop-color="#03150a"/></radialGradient></defs>
-              <circle cx="100" cy="100" r="98" fill="none" stroke="#2bff8f" stroke-opacity=".5"/>
-              <g class="spin"><text font-size="11.4" fill="#8dffc0" letter-spacing="3.4" font-family="JetBrains Mono, monospace"><textPath href="#sumPath" textLength="520" lengthAdjust="spacing">WRITE TO ME · START A PROJECT · WRITE TO ME · </textPath></text></g>
-              <g class="core"><circle cx="100" cy="100" r="62" fill="url(#sm)" stroke="#8dffc0" stroke-opacity=".7"/><g transform="translate(100 100) scale(.15) translate(-250 -250)"><g transform="translate(0 -22)" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#020403" stroke-width="40" opacity=".7"><path d="M 218 153 L 250 112 L 282 153"/><polygon points="250,135 350,192 350,308 250,365 150,308 150,192"/><circle cx="250" cy="250" r="84"/><line x1="250" y1="135" x2="250" y2="365"/><line x1="150" y1="192" x2="350" y2="308"/><line x1="350" y1="192" x2="150" y2="308"/><line x1="150" y1="250" x2="200" y2="250"/><line x1="300" y1="250" x2="350" y2="250"/><polygon points="250,192 300,250 250,308 200,250"/><path d="M 250 308 L 192 396 L 222 432"/><path d="M 250 308 L 308 396 L 278 432"/><path d="M 208 372 L 250 412 L 292 372"/><path d="M 150 276 L 76 206 L 52 242"/><path d="M 150 224 L 76 294 L 52 258"/><path d="M 350 276 L 424 206 L 448 242"/><path d="M 350 224 L 424 294 L 448 258"/></g><g stroke="#eafff3" stroke-width="18"><path d="M 218 153 L 250 112 L 282 153"/><polygon points="250,135 350,192 350,308 250,365 150,308 150,192"/><circle cx="250" cy="250" r="84"/><line x1="250" y1="135" x2="250" y2="365"/><line x1="150" y1="192" x2="350" y2="308"/><line x1="350" y1="192" x2="150" y2="308"/><line x1="150" y1="250" x2="200" y2="250"/><line x1="300" y1="250" x2="350" y2="250"/><polygon points="250,192 300,250 250,308 200,250"/><path d="M 250 308 L 192 396 L 222 432"/><path d="M 250 308 L 308 396 L 278 432"/><path d="M 208 372 L 250 412 L 292 372"/><path d="M 150 276 L 76 206 L 52 242"/><path d="M 150 224 L 76 294 L 52 258"/><path d="M 350 276 L 424 206 L 448 242"/><path d="M 350 224 L 424 294 L 448 258"/></g></g></g>
-            </svg>
-          </a>
-          <p class="summon-cap">Email me</p>
-        </div>
-      </div>
-      <ul class="contacts" data-stagger>
-        <li><a href="mailto:sandakavarshith@gmail.com"><div class="leader"><b>Email</b><i></i><span>sandakavarshith@gmail.com</span></div></a></li>
-        <li><a href="https://github.com/Varshith07827" target="_blank" rel="noopener"><div class="leader"><b>GitHub ↗</b><i></i><span>Varshith07827</span></div></a></li>
-        <li><a href="https://www.linkedin.com/in/saivarshith-" target="_blank" rel="noopener"><div class="leader"><b>LinkedIn ↗</b><i></i><span>saivarshith-</span></div></a></li>
-        <li><a href="https://drive.google.com/file/d/1TyIl5IZtQ8gXd5CH3LH8my7f1z_xphY0/view?usp=sharing" target="_blank" rel="noopener"><div class="leader"><b>Résumé ↗</b><i></i><span>PDF</span></div></a></li>
-      </ul>
-      <footer class="foot">
-        <p class="merci" id="merci" aria-label="All shall ship.">All shall ship.</p>
-        <div class="foot-row">
-          <span>Venkata Sai Varshith Sandaka, Visakhapatnam, India, +91 79811 49423</span>
-          <span>Doomsday in <b id="cd2">--</b></span>
-          <button id="toTop">Back to top ↑</button>
-        </div>
-      </footer>
-    </div>
-  </section>
+  <footer class="foot">
+    <p id="receipt">The crew is still working.</p>
+    <p><button data-replay class="link">Replay the build</button></p>
+  </footer>
 </main>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
 <script src="js/data.js"></script>
-<script src="js/common.js"></script>
-<script src="js/home.js"></script>
+<script src="js/agents.js"></script>
+<script src="js/a-home.js"></script>
 </body>
 </html>
