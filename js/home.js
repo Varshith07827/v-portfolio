@@ -27,10 +27,13 @@
 
   /* ───────────── dossier rail ───────────── */
   function renderWork() {
-    const list = $("#workList");
-    list.innerHTML = P.map((p, i) => `
-      <li class="card" data-i="${i}">
-        <a class="card-in" href="case.html#${p.id}" aria-label="${esc(p.name)} — dossier" data-cursor="Open">
+    $("#stageList").innerHTML = P.map((p, i) => `
+      <a class="s-row${i === 0 ? " on" : ""}" href="case.html#${p.id}" data-i="${i}">
+        <span class="s-num">${p.num}</span><span class="s-name">${esc(p.name)}</span><span class="s-sub">${esc(p.title)}</span>
+      </a>`).join("");
+    $("#workList").innerHTML = P.map((p, i) => `
+      <div class="card${i === 0 ? " on" : ""}" data-i="${i}">
+        <a class="card-in" href="case.html#${p.id}" aria-label="${esc(p.name)}: open project" data-cursor="Open">
           <span class="card-no">${p.num}</span>
           <div class="frame"><img src="${esc(p.gallery[0].src)}" alt="" loading="${i < 2 ? "eager" : "lazy"}"><i class="br a"></i><i class="br b"></i></div>
           <div class="card-body">
@@ -40,31 +43,26 @@
             <span class="card-go" aria-hidden="true">→</span>
           </div>
         </a>
-      </li>`).join("") + `<li class="rail-end" aria-hidden="true">That is the work.<br>Open any of it.</li>`;
+      </div>`).join("");
   }
 
   function railSetup() {
-    const rail = $("#workList"), wrap = $("#rail"), bar = $("#railBar"), no = $("#railNo");
-    const imgs = $$(".card .frame img", rail), cards = $$(".card", rail);
-    const dist = () => Math.max(0, rail.scrollWidth - innerWidth);
+    // desktop: the section pins and scrolling steps through the projects; hovering a title jumps to it
+    const wrap = $("#rail"), bar = $("#railBar"), no = $("#railNo");
+    const rows = $$(".s-row"), cards = $$("#workList .card");
+    let cur = 0;
+    const set = (i) => {
+      if (i === cur) return; cur = i;
+      rows.forEach((r, k) => r.classList.toggle("on", k === i)); cards.forEach((c, k) => c.classList.toggle("on", k === i));
+      no.textContent = String(i + 1).padStart(2, "0");
+    };
     const mm = gsap.matchMedia();
     mm.add("(min-width: 801px)", () => {
-      gsap.to(rail, {
-        x: () => -dist(), ease: "none",
-        scrollTrigger: {
-          trigger: wrap, start: "top top", end: () => "+=" + (dist() * 0.8), pin: true, scrub: 0.7, anticipatePin: 1, invalidateOnRefresh: true,
-          onUpdate(self) {
-            bar.style.transform = `scaleX(${self.progress})`;
-            let best = 0, bd = 1e9;
-            cards.forEach((c, i) => {
-              const r = c.getBoundingClientRect(), off = (r.left + r.width / 2 - innerWidth / 2) / innerWidth;
-              imgs[i].style.transform = `translate3d(${(-off * r.width * 0.07).toFixed(1)}px,0,0)`;
-              const d = Math.abs(off); if (d < bd) { bd = d; best = i; }
-            });
-            no.textContent = String(best + 1).padStart(2, "0");
-          },
-        },
+      ScrollTrigger.create({
+        trigger: wrap, start: "top top", end: () => "+=" + P.length * innerHeight * 0.6, pin: true, anticipatePin: 1, invalidateOnRefresh: true,
+        onUpdate: (self) => { bar.style.transform = `scaleX(${self.progress})`; set(Math.min(P.length - 1, Math.floor(self.progress * P.length))); },
       });
+      rows.forEach((r, i) => r.addEventListener("mouseenter", () => set(i)));
     });
   }
 
@@ -73,24 +71,44 @@
     const loader = $("#loader");
     if (!loader) return built;
     if (!show) { loader.remove(); return built; }
-    const o = { v: 0 }, count = $("#lc"), tag = $("#lt");
-    const msgs = ["Establishing connection", "Decrypting dossiers", "Assembling the archive", "Access granted"];
-    const anim = new Promise((res) => {
-      const tl = gsap.timeline({ onComplete: res });
-      tl.to(o, { v: 100, duration: 2.7, ease: "power2.inOut", onUpdate: () => { count.textContent = Math.round(o.v); tag.textContent = msgs[Math.min(3, Math.floor(o.v / 26))]; } }, 0)
-        .to(".loader .draw", { strokeDashoffset: 0, duration: 2.7, ease: "power2.inOut" }, 0)
-        .to(".loader .dag", { strokeDashoffset: 0, duration: 1.8, ease: "power2.out" }, 0.3)
-        .from(".loader-sigil", { scale: 0.86, opacity: 0, duration: 1.4, ease: "power3.out" }, 0)
-        .from(".loader-tag, .loader-count", { opacity: 0, y: 14, duration: 1, stagger: 0.1, ease: "power2.out" }, 0.2);
+    const vid = $("#loadVid"), count = $("#lc"), tag = $("#lt"), skip = $("#loadSkip");
+    const msgs = ["Waking the Sentinels", "Decrypting the archive", "Assembling the work", "Ready"];
+    const o = { v: 0 };
+    let tl = null;
+    // wait (briefly) for the footage; if it cannot play, fall back to a short timed loader
+    const ready = new Promise((r) => {
+      if (!vid) return r(false);
+      const t = setTimeout(() => r(false), 4000);
+      const ok = () => { clearTimeout(t); r(true); };
+      if (vid.readyState >= 3) ok(); else vid.addEventListener("canplay", ok, { once: true });
+      vid.addEventListener("error", () => { clearTimeout(t); r(false); }, { once: true });
     });
+    const anim = ready.then((ok) => new Promise((res) => {
+      const D = ok ? Math.min(10, vid.duration || 10) : 3.2;
+      tl = gsap.timeline({ onComplete: res });
+      tl.to(o, { v: 100, duration: D, ease: "none", onUpdate: () => { count.textContent = Math.round(o.v); tag.textContent = msgs[Math.min(3, Math.floor(o.v / 26))]; } }, 0)
+        .to(".loader .draw", { strokeDashoffset: 0, duration: D, ease: "none" }, 0)
+        .to(".loader .dag", { strokeDashoffset: 0, duration: Math.min(D, 2.4), ease: "power2.out", stagger: 0.12 }, 0.2)
+        .from(".loader-sigil", { scale: 0.86, opacity: 0, duration: 1.2, ease: "power3.out" }, 0)
+        .from(".loader-tag, .loader-count, .loader-skip", { opacity: 0, y: 14, duration: 1, stagger: 0.1, ease: "power2.out" }, 0.2);
+      if (ok) {
+        vid.classList.add("on");
+        const snd = $("#loadSound"), label = () => { if (snd) snd.textContent = vid.muted ? "Sound on" : "Sound off"; };
+        vid.muted = false; vid.volume = 0.9;                                   // try with the dialogue first
+        vid.play().then(label).catch(() => { vid.muted = true; vid.play().catch(() => {}); label(); });   // autoplay with sound refused: start muted
+        snd && snd.addEventListener("click", () => { vid.muted = !vid.muted; if (vid.paused) vid.play().catch(() => {}); label(); });
+        vid.addEventListener("ended", () => tl && tl.progress(1), { once: true });
+      } else { const snd = $("#loadSound"); snd && snd.remove(); }
+      skip && skip.addEventListener("click", () => { tl && tl.timeScale(9); }, { once: true });
+    }));
     return Promise.all([anim, built]).then(() => new Promise((res) => {
-      const gates = $$(".loader .gate");
       gsap.timeline()
-        .to(".loader .dag", { stroke: "#ffffff", filter: "drop-shadow(0 0 1.6rem #2bff8f)", duration: 0.25 })
-        .to(".loader-sigil", { scale: 1.12, duration: 0.5, ease: "power2.in" }, "<")
-        .to(".loader-core", { opacity: 0, duration: 0.45, ease: "power2.in" }, 0.2)
-        .to(gates, { xPercent: (i) => (i ? 100 : -100), duration: 1.3, ease: "power4.inOut", onComplete: () => loader.remove() }, 0.55)
-        .add(res, 0.95);
+        .to(".loader .dag", { stroke: "#ffffff", duration: 0.2 })
+        .to(".loader-flash", { opacity: 0.9, duration: 0.28, ease: "power2.in" }, 0.05)
+        .to(".loader-core, .loader-vid, .loader-shade", { opacity: 0, duration: 0.3 }, 0.3)
+        .to(vid || {}, { volume: 0, duration: 0.7, ease: "none" }, 0.1)
+        .to(loader, { opacity: 0, duration: 0.9, ease: "power2.inOut", onComplete: () => { try { vid && vid.pause(); } catch (e) {} loader.remove(); } }, 0.45)
+        .add(res, 0.65);
     }));
   }
 

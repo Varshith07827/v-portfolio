@@ -42,10 +42,12 @@
   </defs>
 </svg>
 
-<div class="loader" id="loader" aria-hidden="true">
-  <div class="gate l"></div><div class="gate r"></div>
+<div class="loader" id="loader">
+  <video id="loadVid" class="loader-vid" muted playsinline preload="auto" poster="assets/loader-poster.jpg" aria-hidden="true"><source src="assets/loader.mp4" type="video/mp4"></video>
+  <div class="loader-shade"></div>
+  <div class="loader-flash"></div>
   <div class="loader-core">
-    <p class="loader-tag">Latveria // secure channel<span id="lt">Establishing connection</span></p>
+    <p class="loader-tag">Loading<span id="lt">Waking the Sentinels</span></p>
     <div class="loader-sigil">
       <svg viewBox="0 0 400 400">
         <defs><path id="lrp" d="M200,200 m-176,0 a176,176 0 1,1 352,0 a176,176 0 1,1 -352,0"/></defs>
@@ -58,6 +60,8 @@
       </svg>
     </div>
     <p class="loader-count"><span id="lc">0</span><small>%</small></p>
+    <button type="button" class="loader-sound" id="loadSound" aria-label="Toggle sound">Sound on</button>
+    <button type="button" class="loader-skip" id="loadSkip">Skip</button>
   </div>
 </div>
 <div class="curtain" aria-hidden="true">
@@ -158,8 +162,9 @@
         <p class="sec-note" data-fade>Each one is captured running. Scroll sideways through them, then open any project for the full account.</p>
       </div>
     </div>
-    <div class="rail-wrap" id="rail">
-      <ol class="rail" id="workList"></ol>
+    <div class="rail-wrap stage" id="rail">
+      <div class="stage-list" id="stageList"></div>
+      <div class="stage-view" id="workList"></div>
       <div class="rail-hud"><span>Project <b id="railNo">01</b> of 6</span><span class="rail-bar"><i id="railBar"></i></span><span>Keep scrolling</span></div>
     </div>
     <div class="wrap vault">
