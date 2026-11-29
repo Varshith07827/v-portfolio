@@ -98,110 +98,31 @@
   <!-- ═════════════ hero ═════════════ -->
   <section class="hero" aria-label="Introduction">
     <div class="hero-stage">
-      <div class="hero-bg" id="heroBg">
-        <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <defs>
-            <linearGradient id="col" x1="0" x2="1"><stop offset="0" stop-color="#010302"/><stop offset=".7" stop-color="#07140d"/><stop offset="1" stop-color="#0c2418"/></linearGradient>
-            <radialGradient id="gw" cx=".5" cy=".3" r=".75"><stop offset="0" stop-color="#2bff8f" stop-opacity=".95"/><stop offset=".6" stop-color="#14663a" stop-opacity=".7"/><stop offset="1" stop-color="#04180c" stop-opacity=".9"/></radialGradient>
-            <filter id="gb" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="22"/></filter>
-            <clipPath id="archClip"><path d="M806,900 V310 C806,150 920,36 1060,-6 C1200,36 1314,150 1314,310 V900 Z"/></clipPath>
-          </defs>
-          <!-- distant colonnade -->
-          <g opacity=".9" fill="url(#col)">
-            <path d="M0,0 H150 V900 H0Z"/><path d="M150,160 Q230,40 310,160 V900 H150Z" opacity=".55"/>
-            <path d="M1600,0 H1450 V900 H1600Z"/><path d="M1450,160 Q1370,40 1290,160 V900 H1450Z" opacity=".55"/>
-            <path d="M330,330 Q400,230 470,330 V900 H330Z" opacity=".35"/>
-          </g>
-          <!-- window glow + stained glass -->
-          <ellipse cx="1060" cy="330" rx="420" ry="460" fill="#2bff8f" opacity=".2" filter="url(#gb)"/>
-          <path d="M770,900 V312 C770,128 900,8 1060,-46 C1220,8 1350,128 1350,312 V900 Z" fill="#02080a"/>
-          <g clip-path="url(#archClip)" id="glass"></g>
-          <path d="M806,900 V310 C806,150 920,36 1060,-6 C1200,36 1314,150 1314,310 V900 Z" fill="none" stroke="#010302" stroke-width="10"/>
-          <g stroke="#010302" stroke-width="9" fill="none" clip-path="url(#archClip)">
-            <path d="M944,0 V900M1060,-10 V900M1176,0 V900"/>
-            <path d="M780,250 H1340M780,470 H1340M780,690 H1340"/>
-            <circle cx="1060" cy="150" r="74"/><path d="M1060,76 V224M986,150 H1134M1008,98 L1112,202M1112,98 L1008,202" stroke-width="5"/>
-          </g>
-          <!-- floor haze -->
-          <rect x="0" y="700" width="1600" height="200" fill="url(#col)" opacity=".0"/>
-        </svg>
-      </div>
+      <div class="hero-bg" id="heroBg"><div class="bg-in"><img id="heroImg" src="assets/doom-hero-1920.jpg" srcset="assets/doom-hero-1920.jpg 1920w, assets/doom-hero-3840.jpg 3840w" sizes="100vw" alt="" fetchpriority="high">
+        <img id="heroImg2" src="assets/doom-eyes.jpg" alt=""></div></div>
+      <div class="hero-scrim"></div>
       <div class="hero-beam"></div>
 
-      <div class="hero-mask" id="heroMask">
-        <svg viewBox="-240 -270 480 560" aria-label="" role="presentation">
-          <defs>
-            <linearGradient id="hood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d6b3e"/><stop offset=".45" stop-color="#0d3320"/><stop offset="1" stop-color="#02100a"/></linearGradient>
-            <linearGradient id="hoodS" x1="0" x2="1"><stop offset="0" stop-color="#010a05"/><stop offset=".5" stop-color="#1c5a35" stop-opacity=".85"/><stop offset="1" stop-color="#010a05"/></linearGradient>
-            <linearGradient id="steelH" x1="0" x2="1"><stop offset="0" stop-color="#e9f0ec"/><stop offset=".45" stop-color="#a8b4ae"/><stop offset="1" stop-color="#3f4a44"/></linearGradient>
-            <linearGradient id="steelV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfd9d4"/><stop offset=".6" stop-color="#6c7972"/><stop offset="1" stop-color="#202a25"/></linearGradient>
-            <radialGradient id="rivet" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#e5eee9"/><stop offset=".6" stop-color="#58655e"/><stop offset="1" stop-color="#1c2420"/></radialGradient>
-            <radialGradient id="inner" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="#0a1a11"/><stop offset="1" stop-color="#010402"/></radialGradient>
-            <filter id="glow" x="-80%" y="-200%" width="260%" height="500%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-            <filter id="bloom" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="16"/></filter>
-            <g id="half">
-              <path d="M0,-150 C30,-150 70,-136 92,-102 L102,-52 L96,-8 L90,42 C86,84 72,122 50,152 L26,178 L0,186 Z" fill="url(#steelH)" stroke="#020403" stroke-width="2.2" stroke-linejoin="round"/>
-              <path d="M6,-72 L97,-94 L101,-70 L11,-47 Z" fill="#050b08" opacity=".9"/>
-              <path d="M12,-46 L84,-62 L90,-48 L18,-30 Z" fill="#020804"/>
-              <path d="M40,-6 L92,-24 L89,30 L52,42 Z" fill="#fff" opacity=".1"/>
-              <path d="M52,42 L89,30 L84,86 L56,112 Z" fill="#000" opacity=".14"/>
-              <path d="M62,112 L84,86 L74,124 L52,152 Z" fill="#fff" opacity=".07"/>
-              <path d="M10,-138 C42,-138 76,-124 90,-98" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.6"/>
-              <path d="M96,-12 L90,42" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="1.4"/>
-              <path d="M10,-30 L14,36 L0,60 L-0,-30 Z" fill="#020403" opacity=".38"/>
-              <path d="M14,34 L8,50" stroke="#020403" stroke-width="3" stroke-linecap="round"/>
-              <path d="M-0,100 L40,102 L34,116 L0,116 Z" fill="#030706"/>
-              <path d="M8,102 V116M16,102 V116M24,102 V116M32,102 V115" stroke="#6b7870" stroke-width="1.4"/>
-              <circle cx="88" cy="-46" r="4.4" fill="url(#rivet)"/><circle cx="86" cy="26" r="4.4" fill="url(#rivet)"/><circle cx="62" cy="128" r="4" fill="url(#rivet)"/><circle cx="30" cy="-142" r="3.6" fill="url(#rivet)"/>
-            </g>
-          </defs>
-
-          <!-- cloak + hood -->
-          <path d="M-62,222 C-130,205 -214,200 -240,300 L240,300 C214,200 130,205 62,222 Z" fill="url(#hood)"/>
-          <path d="M0,-262 C-70,-258 -140,-200 -162,-110 C-178,-40 -176,60 -196,140 C-206,185 -226,215 -236,262 L-240,300 L240,300 L236,262 C226,215 206,185 196,140 C176,60 178,-40 162,-110 C140,-200 70,-258 0,-262 Z" fill="url(#hood)" stroke="#4dffa0" stroke-opacity=".35" stroke-width="1.4"/>
-          <g fill="none" stroke="url(#hoodS)" stroke-width="3">
-            <path d="M-146,-80 C-168,10 -176,100 -208,214"/><path d="M146,-80 C168,10 176,100 208,214"/>
-            <path d="M-118,-150 C-150,-60 -160,40 -176,130"/><path d="M118,-150 C150,-60 160,40 176,130"/>
-            <path d="M-96,210 C-114,248 -150,270 -190,296"/><path d="M96,210 C114,248 150,270 190,296"/>
-          </g>
-          <path d="M0,-206 C-56,-204 -112,-160 -126,-86 C-136,-20 -132,66 -112,128 C-92,182 -44,214 0,222 C44,214 92,182 112,128 C132,66 136,-20 126,-86 C112,-160 56,-204 0,-206 Z" fill="url(#inner)" stroke="#000" stroke-width="2"/>
-          <!-- gorget -->
-          <path d="M-74,150 L-118,212 L-62,254 L0,266 L62,254 L118,212 L74,150 Z" fill="url(#steelV)" stroke="#020403" stroke-width="2"/>
-          <path d="M-46,180 L0,198 L46,180 M-70,214 L0,236 L70,214" fill="none" stroke="#020403" stroke-opacity=".6" stroke-width="2"/>
-          <!-- eye bloom (behind plate edge, animated) -->
-          <ellipse class="bloom" cx="-52" cy="-44" rx="46" ry="22" fill="#2bff8f" opacity=".0" filter="url(#bloom)"/>
-          <ellipse class="bloom" cx="52" cy="-44" rx="46" ry="22" fill="#2bff8f" opacity=".0" filter="url(#bloom)"/>
-          <!-- faceplate -->
-          <use href="#half"/>
-          <use href="#half" transform="scale(-1 1)"/>
-          <path d="M0,-150 V186" stroke="#020403" stroke-opacity=".5" stroke-width="1.2"/>
-          <!-- eyes -->
-          <g class="eyes" filter="url(#glow)">
-            <path d="M16,-42 L80,-57 L84,-50 L22,-33 Z" fill="#7dffb8"/>
-            <path d="M-16,-42 L-80,-57 L-84,-50 L-22,-33 Z" fill="#7dffb8"/>
-          </g>
-          <!-- dagaz rune -->
-          <g transform="translate(0,-108)"><path d="M-14,-16V16L14,-16V16Z" fill="none" stroke="#020403" stroke-width="5" stroke-linejoin="round" opacity=".7"/><path class="rune" d="M-14,-16V16L14,-16V16Z" fill="none" stroke="#2bff8f" stroke-width="1.8" stroke-linejoin="round" filter="url(#glow)" opacity=".8"/></g>
-        </svg>
-      </div>
-
-      <div class="hero-hud">
-        <span>// Portfolio file 2026<br><b>Visakhapatnam</b> · India</span>
-        <span class="r">IST <b data-clock="Asia/Kolkata">--:--</b> · UTC <b data-clock="UTC">--:--</b><br>Sector: AI · Systems · Automation</span>
-      </div>
       <h1 class="hero-title" id="heroTitle" aria-label="Venkata Sai Varshith">
         <span class="line l1"><span class="inner" data-t="Venkata Sai">Venkata Sai</span></span>
         <span class="line l2"><span class="inner" data-t="Varshith">Varshith</span></span>
       </h1>
+      <div class="hero-ui" id="heroUi">
+        <div class="hero-hud">
+        <span>// Portfolio file 2026<br><b>Visakhapatnam</b> · India</span>
+        <span class="r">IST <b data-clock="Asia/Kolkata">--:--</b> · UTC <b data-clock="UTC">--:--</b><br>Sector: AI · Systems · Automation</span>
+      </div>
       <p class="hero-dek rv">Engineer of <strong>AI, systems and automation</strong>. City-scale simulation, automation engines and tooling that handles real work.</p>
       <div class="hero-count rv">Doomsday in<b id="cd">--</b></div>
       <div class="hero-cue rv"><span>Scroll</span><i></i></div>
+      </div>
       <div class="flash" id="flash"></div>
     </div>
   </section>
 
   <!-- ═════════════ decree ═════════════ -->
   <section class="decree" id="manifesto">
+    <div class="decree-fig" aria-hidden="true"><img src="assets/doom-glass.jpg" alt="" loading="lazy"></div>
     <div class="runes-bg" aria-hidden="true">ᛞ</div>
     <div class="wrap">
       <p class="eyebrow"><span class="rn">ᛞ</span> The decree</p>
@@ -417,18 +338,10 @@
   <!-- ═════════════ portrait ═════════════ -->
   <section class="sec" id="portrait" aria-labelledby="por-h">
     <div class="wrap portrait">
-      <div class="seal" data-fade aria-hidden="true">
-        <svg viewBox="0 0 400 400" fill="none">
-          <defs><path id="sealPath" d="M200,200 m-166,0 a166,166 0 1,1 332,0 a166,166 0 1,1 -332,0"/>
-            <radialGradient id="sg" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#1f6b3e"/><stop offset="1" stop-color="#041a0d"/></radialGradient></defs>
-          <circle cx="200" cy="200" r="198" stroke="#2bff8f" stroke-opacity=".5"/>
-          <circle cx="200" cy="200" r="190" stroke="#2bff8f" stroke-opacity=".2"/>
-          <g class="spin"><text font-size="16" fill="#8dffc0" letter-spacing="5" font-family="JetBrains Mono, monospace"><textPath href="#sealPath" textLength="1030" lengthAdjust="spacing">VENKATA SAI VARSHITH · VISAKHAPATNAM · MMXXVI · AI · SYSTEMS · AUTOMATION · </textPath></text></g>
-          <g class="spin2"><circle cx="200" cy="200" r="132" stroke="#2bff8f" stroke-opacity=".4" stroke-dasharray="2 8"/><path d="M200 70 L330 200 L200 330 L70 200 Z" stroke="#2bff8f" stroke-opacity=".4"/></g>
-          <circle cx="200" cy="200" r="100" fill="url(#sg)" stroke="#2bff8f" stroke-opacity=".7"/>
-          <path d="M162 156V244L238 156V244Z" stroke="#8dffc0" stroke-width="9" stroke-linejoin="round"/>
-        </svg>
-      </div>
+      <figure class="face" data-fade aria-hidden="true">
+        <div class="face-in"><img src="assets/doom-profile.jpg" alt="" loading="lazy"><i class="br a"></i><i class="br b"></i></div>
+        <figcaption>File V·S·V — subject at rest</figcaption>
+      </figure>
       <div>
         <p class="eyebrow"><span class="rn">ᚱ</span> Portrait · 06</p>
         <h2 class="sr" id="por-h">About</h2>
@@ -443,6 +356,7 @@
 
   <!-- ═════════════ audience ═════════════ -->
   <section class="sec audience" id="contact" aria-labelledby="con-h">
+    <div class="aud-bg" aria-hidden="true"><img src="assets/doom-silhouette.jpg" alt="" loading="lazy"></div>
     <div class="wrap">
       <p class="eyebrow"><span class="rn">ᚲ</span> Request an audience · 07</p>
       <div class="corr">

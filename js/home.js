@@ -96,14 +96,11 @@
 
   function intro() {
     if (RM) return;
-    gsap.from("#heroTitle .inner", { yPercent: 118, duration: 1.7, ease: "power4.out", stagger: 0.13 });
+    gsap.from("#heroImg", { scale: 1.18, duration: 2.8, ease: "power3.out" });
     document.body.classList.add("intro");   // CSS keyframes (fill: backwards) so they never fight the scroll-scrubbed tweens
-    gsap.fromTo(".eyes", { opacity: 0 }, { opacity: 1, duration: 0.2, delay: 1.0, repeat: 4, yoyo: true, repeatDelay: 0.08, ease: "none" });
     // occasional glitch on the name
     const t = $("#heroTitle");
     setInterval(() => { if (document.hidden) return; t.classList.add("glitch"); setTimeout(() => t.classList.remove("glitch"), 150); }, 5200);
-    // eyes flicker + rune pulse
-    gsap.to(".rune", { opacity: 0.35, duration: 1.8, yoyo: true, repeat: -1, ease: "sine.inOut" });
   }
 
   /* ───────────── scroll choreography ───────────── */
@@ -111,36 +108,33 @@
     SV.progress();
     if (RM) { drawGauges(); return; }
 
-    // hero: pin; the mask is pulled in until the eyes fill the screen, then the flash takes over
-    const stage = $(".hero-stage"), mask = $("#heroMask");
-    const eyeShift = () => {
-      const r = mask.getBoundingClientRect(), prevX = gsap.getProperty(mask, "x"), prevY = gsap.getProperty(mask, "y");
-      const cx = r.left - prevX + r.width / 2, cy = r.top - prevY + r.height * 0.4;
-      return { x: innerWidth / 2 - cx, y: innerHeight / 2 - cy };
-    };
+    // hero: pin; the camera pushes into the mask until the eyes fill the frame, then a flash takes over
+    const stage = $(".hero-stage"), img = $("#heroImg");   // eyes close-up (#heroImg2) fades in as we push closer
     const hero = gsap.timeline({
       scrollTrigger: { trigger: ".hero", start: "top top", end: "+=200%", pin: stage, scrub: 0.7, anticipatePin: 1, invalidateOnRefresh: true },
       defaults: { ease: "none" },
     });
-    hero.to("#heroTitle", { xPercent: -10, opacity: 0, duration: 0.3 }, 0)
-      .to(".hero-hud, .hero-dek, .hero-count, .hero-cue", { opacity: 0, y: -30, duration: 0.2 }, 0)
-      .to(mask, { scale: 3.7, x: () => eyeShift().x, y: () => eyeShift().y, transformOrigin: "50% 40%", duration: 1, ease: "power2.in" }, 0)
-      .to("#heroBg", { scale: 1.35, opacity: 0.25, duration: 1 }, 0)
+    hero.fromTo("#heroTitle", { xPercent: 0, opacity: 1 }, { xPercent: -10, opacity: 0, duration: 0.3 }, 0)
+      .to("#heroUi", { opacity: 0, y: -30, duration: 0.2 }, 0)
+      .to(img, { scale: 2.0, duration: 1, ease: "power2.in" }, 0)
+      .to("#heroImg", { opacity: 0, duration: 0.22 }, 0.38)
+      .fromTo("#heroImg2", { opacity: 0 }, { opacity: 1, duration: 0.22 }, 0.34)
+      .fromTo("#heroImg2", { scale: 1.0 }, { scale: 1.28, duration: 0.66, ease: "power1.in", immediateRender: false }, 0.34)
+      .to(".hero-scrim", { opacity: 0, duration: 0.5 }, 0.15)
       .to(".hero-beam", { opacity: 0, duration: 0.6 }, 0.2)
-      .to(".bloom", { opacity: 0.95, duration: 0.5 }, 0.4)
       .to("#flash", { opacity: 1, duration: 0.2, ease: "power2.in" }, 0.8)
-      .to("#heroMask, #heroBg", { opacity: 0, duration: 0.12 }, 0.95)
+      .to("#heroBg", { opacity: 0, duration: 0.12 }, 0.95)
       .to("#flash", { opacity: 0, duration: 0.05 }, 0.98);
 
     // parallax on pointer
     if (hasG && mq("(hover: hover) and (pointer: fine)")) {
-      const mx = gsap.quickTo("#heroMask svg", "x", { duration: 1.1, ease: "power3" }), my = gsap.quickTo("#heroMask svg", "y", { duration: 1.1, ease: "power3" });
-      const bx = gsap.quickTo("#heroBg svg", "x", { duration: 1.6, ease: "power3" }), by = gsap.quickTo("#heroBg svg", "y", { duration: 1.6, ease: "power3" });
-      stage.addEventListener("mousemove", (e) => {
-        const nx = e.clientX / innerWidth - 0.5, ny = e.clientY / innerHeight - 0.5;
-        mx(nx * -26); my(ny * -18); bx(nx * 16); by(ny * 10);
-      }, { passive: true });
+      const bx = gsap.quickTo(img, "x", { duration: 1.4, ease: "power3" }), by = gsap.quickTo(img, "y", { duration: 1.4, ease: "power3" });
+      stage.addEventListener("mousemove", (e) => { bx((e.clientX / innerWidth - 0.5) * -34); by((e.clientY / innerHeight - 0.5) * -22); }, { passive: true });
     }
+
+    // depth on the art
+    gsap.fromTo(".decree-fig img", { yPercent: -6 }, { yPercent: 6, ease: "none", scrollTrigger: { trigger: ".decree", start: "top bottom", end: "bottom top", scrub: 0.6 } });
+    gsap.fromTo(".face-in img", { yPercent: -4 }, { yPercent: 4, ease: "none", scrollTrigger: { trigger: "#portrait", start: "top bottom", end: "bottom top", scrub: 0.6 } });
 
     // decree: words ignite as you read
     const credo = $("#credo");
@@ -174,8 +168,7 @@
     merci.innerHTML = [...txt].map((c, i) => `<span class="ch${i >= 10 ? " lit" : ""}">${c === " " ? "&nbsp;" : c}</span>`).join("");
     gsap.from("#merci .ch", { yPercent: 105, opacity: 0, duration: 1.4, stagger: 0.05, ease: "power4.out", scrollTrigger: { trigger: merci, start: "top 92%", once: true } });
 
-    gsap.fromTo(".seal svg", { rotate: -18 }, { rotate: 18, ease: "none", scrollTrigger: { trigger: "#portrait", start: "top bottom", end: "bottom top", scrub: 0.6 } });
-
+    
     // light follows the pointer across the arsenal plates
     $$(".plate").forEach((p) => p.addEventListener("pointermove", (e) => { const r = p.getBoundingClientRect(); p.style.setProperty("--mx", ((e.clientX - r.left) / r.width) * 100 + "%"); p.style.setProperty("--my", ((e.clientY - r.top) / r.height) * 100 + "%"); }));
   }
@@ -265,6 +258,7 @@
     let seen = false; try { seen = sessionStorage.getItem("sv_seen") === "1"; } catch (e) {}
     if (/[?&]skip\b/.test(location.search)) seen = true;   // ?skip jumps past the loader (handy for screenshots)
     const loader = $("#loader");
+    if (RM || seen || arriving) document.body.classList.add("intro");   // no loader to wait behind: start the hero reveal now, not after fonts
 
     if (!hasG) { loader && loader.remove(); document.body.classList.remove("is-loading"); drawGauges(); return; }
     window.__svReady = true;
