@@ -251,7 +251,7 @@ html.arriving .curtain .gate { transform: translateX(0) !important; }
 .job-role { font-size: 1rem; color: var(--steel-2); }
 .job ul { display: grid; gap: 0.9rem; }
 .job li { position: relative; padding-left: 1.7rem; color: var(--text); font-size: 1.1rem; }
-.job li::before { content: ""; position: absolute; left: 0; top: 0.3em; width: 0.95rem; height: 0.95rem; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cg fill='none' stroke='%232bff8f' stroke-width='12' stroke-linejoin='round'%3E%3Cpath d='M100 40 L152 70 L152 130 L100 160 L48 130 L48 70 Z'/%3E%3Cpath d='M126 100 L113 122.5 L87 122.5 L74 100 L87 77.5 L113 77.5 Z'/%3E%3Cpath d='M100 40 L152 130 L48 130 Z'/%3E%3Cpath d='M152 70 L100 160 L48 70 Z'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat; }
+.job li::before { content: ""; position: absolute; left: 0; top: 0.3em; width: 0.95rem; height: 0.95rem; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 500'%3E%3Cg transform='translate%280 -22%29' fill='none' stroke='%232bff8f' stroke-width='34' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d=%22M 218 153 L 250 112 L 282 153%22/%3E%3Cpolygon points=%22250%2C135 350%2C192 350%2C308 250%2C365 150%2C308 150%2C192%22/%3E%3Ccircle cx=%22250%22 cy=%22250%22 r=%2284%22/%3E%3Cline x1=%22250%22 y1=%22135%22 x2=%22250%22 y2=%22365%22/%3E%3Cline x1=%22150%22 y1=%22192%22 x2=%22350%22 y2=%22308%22/%3E%3Cline x1=%22350%22 y1=%22192%22 x2=%22150%22 y2=%22308%22/%3E%3Cline x1=%22150%22 y1=%22250%22 x2=%22200%22 y2=%22250%22/%3E%3Cline x1=%22300%22 y1=%22250%22 x2=%22350%22 y2=%22250%22/%3E%3Cpolygon points=%22250%2C192 300%2C250 250%2C308 200%2C250%22/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat; }
 
 /* ── arsenal ────────────────────────────────────────────────── */
 .arsenal-head { max-width: 44rem; }
@@ -373,7 +373,7 @@ html.arriving .curtain .gate { transform: translateX(0) !important; }
 .c-sect .body { display: grid; gap: 1.4rem; max-width: 46rem; font-size: 1.2rem; line-height: 1.65; color: var(--text); }
 .now-list { display: grid; gap: 0.9rem; max-width: 50rem; }
 .now-list li { position: relative; padding-left: 1.8rem; font-size: 1.12rem; color: var(--text); }
-.now-list li::before { content: ""; position: absolute; left: 0; top: 0.3em; width: 0.95rem; height: 0.95rem; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cg fill='none' stroke='%232bff8f' stroke-width='12' stroke-linejoin='round'%3E%3Cpath d='M100 40 L152 70 L152 130 L100 160 L48 130 L48 70 Z'/%3E%3Cpath d='M126 100 L113 122.5 L87 122.5 L74 100 L87 77.5 L113 77.5 Z'/%3E%3Cpath d='M100 40 L152 130 L48 130 Z'/%3E%3Cpath d='M152 70 L100 160 L48 70 Z'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat; }
+.now-list li::before { content: ""; position: absolute; left: 0; top: 0.3em; width: 0.95rem; height: 0.95rem; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 500'%3E%3Cg transform='translate%280 -22%29' fill='none' stroke='%232bff8f' stroke-width='34' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d=%22M 218 153 L 250 112 L 282 153%22/%3E%3Cpolygon points=%22250%2C135 350%2C192 350%2C308 250%2C365 150%2C308 150%2C192%22/%3E%3Ccircle cx=%22250%22 cy=%22250%22 r=%2284%22/%3E%3Cline x1=%22250%22 y1=%22135%22 x2=%22250%22 y2=%22365%22/%3E%3Cline x1=%22150%22 y1=%22192%22 x2=%22350%22 y2=%22308%22/%3E%3Cline x1=%22350%22 y1=%22192%22 x2=%22150%22 y2=%22308%22/%3E%3Cline x1=%22150%22 y1=%22250%22 x2=%22200%22 y2=%22250%22/%3E%3Cline x1=%22300%22 y1=%22250%22 x2=%22350%22 y2=%22250%22/%3E%3Cpolygon points=%22250%2C192 300%2C250 250%2C308 200%2C250%22/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat; }
 .next-h { margin: 2.4rem 0 1.2rem; }
 .case-next { display: block; padding: clamp(5rem, 14vh, 10rem) 0 3rem; }
 .case-next b { display: block; margin-top: 1.4rem; font: 900 clamp(4rem, 13vw, 16rem)/0.84 var(--display); text-transform: uppercase; color: transparent; -webkit-text-stroke: 1px rgba(141, 255, 192, 0.6); transition: color 0.6s, text-shadow 0.6s; }
@@ -472,18 +472,18 @@ html.js body:not(.intro) .hero-bg, html.js body:not(.intro) .hero-ui { visibilit
 .hero-dek { bottom: 6vh; }
 
 /* ── Doom's gauntlet sigil, used as the site's rune ─────────── */
-.gl { width: 1em; height: 1em; stroke: currentColor; stroke-width: 9; fill: none; overflow: visible; }
+.gl { width: 1em; height: 1em; stroke: currentColor; stroke-width: 22; fill: none; overflow: visible; }
 .eyebrow .rn { display: inline-flex; font-family: var(--mono); }
 .eyebrow .rn .gl { width: 1.5em; height: 1.5em; }
 .nav-links a i { font-family: var(--mono); font-size: 0.9em; letter-spacing: 0.1em; }
 .menu a em { font-family: var(--mono); }
 .mq-star { display: inline-flex; font-size: 2.6rem; color: var(--em); filter: drop-shadow(0 0 0.8rem var(--em)); }
-.mq-star .gl { stroke-width: 7; }
+.mq-star .gl { stroke-width: 17; }
 .runes-bg { font-size: clamp(14rem, 34vw, 36rem); display: block; line-height: 0; color: rgba(43, 255, 143, 0.16); }
-.runes-bg .gl { width: 1em; height: 1em; stroke-width: 1.6; }
+.runes-bg .gl { width: 1em; height: 1em; stroke-width: 4; }
 .plate .rn { right: 1.1rem; top: 0.9rem; font-size: 4.2rem; line-height: 1; color: rgba(43, 255, 143, 0.22); }
-.plate .rn .gl { stroke-width: 5; }
+.plate .rn .gl { stroke-width: 13; }
 .case-roman { font-size: 3.4rem; line-height: 1; display: inline-flex; filter: drop-shadow(0 0 1.2rem rgba(43, 255, 143, 0.6)); }
-.case-roman .gl { stroke-width: 7; }
+.case-roman .gl { stroke-width: 17; }
 .c-sect h2 span { font-size: 2.2rem; line-height: 1; margin-bottom: 0.8rem; }
-.c-sect h2 span .gl { stroke-width: 7; }
+.c-sect h2 span .gl { stroke-width: 17; }
