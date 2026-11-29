@@ -24,7 +24,7 @@
     { id: "researcher", name: "Researcher", color: "#b97a00", job: "Fetches live data" },
     { id: "reviewer", name: "Reviewer", color: "#c21f5b", job: "Checks the result" },
   ];
-  const DEFAULT = { type: "writer", stream: "writer", place: "builder", style: "designer", fetch: "researcher", count: "builder" };
+  const DEFAULT = { type: "writer", stream: "writer", place: "builder", style: "designer", fetch: "researcher", count: "builder", draw: "designer" };
   const A = {};
   AGENTS.forEach((a, i) => (A[a.id] = Object.assign(a, { queue: [], running: false, done: 0, target: null, caret: null, x: innerWidth - 80, y: innerHeight - 60 - i * 26, jx: 24 + i * 9, jy: 18 + (i % 3) * 8 })));
 
@@ -116,7 +116,7 @@
   async function perform(a, t) {
     const el = t.el;
     a.target = el;
-    const what = { scaffold: "Scaffolding", type: "Typing", stream: "Writing", style: "Styling", place: "Placing", fetch: "Fetching", count: "Counting", review: "Reviewing" }[t.kind];
+    const what = { scaffold: "Scaffolding", type: "Typing", stream: "Writing", style: "Styling", place: "Placing", fetch: "Fetching", count: "Counting", draw: "Drawing", review: "Reviewing" }[t.kind];
     status(a, `${what} ${t.kind === "scaffold" || t.kind === "review" ? el.dataset.sec : label(el)}`);
     await sleep(360);                                         // travel time: the cursor glides over in the frame loop
     switch (t.kind) {
@@ -133,10 +133,20 @@
         el.classList.remove("b-pending"); el.classList.add("b-flash"); el.style.setProperty("--c", a.color);
         log(a, `Placed ${label(el)}`); setTimeout(() => el.classList.remove("b-flash"), 900); await sleep(380); break;
       case "count": {
-        const end = parseInt(t.final, 10) || 0, start = performance.now(), D = FAST ? 0 : 900;
+        // keep the final number's own format: decimals stay decimals, thousands keep their comma
+        const raw = t.final.trim(), clean = raw.replace(/,/g, ""), end = parseFloat(clean) || 0;
+        const dec = (clean.split(".")[1] || "").length, comma = raw.includes(",");
+        const fmt = (v) => (comma ? Math.round(v).toLocaleString("en-US") : v.toFixed(dec));
+        const start = performance.now(), D = FAST ? 0 : 1000;
         el.classList.remove("b-pending");
-        while (!FAST && performance.now() - start < D) { el.textContent = Math.round(end * (1 - Math.pow(1 - (performance.now() - start) / D, 3))); await nextFrame(); }
-        el.textContent = t.final; log(a, `Counted ${label(el)} to ${t.final}`); break;
+        while (!FAST && performance.now() - start < D) { el.textContent = fmt(end * (1 - Math.pow(1 - (performance.now() - start) / D, 3))); await nextFrame(); }
+        el.textContent = raw; log(a, `Counted ${label(el)} to ${raw}`); break;
+      }
+      case "draw": {
+        el.classList.remove("b-pending"); el.classList.add("drawn"); el.style.setProperty("--c", a.color);
+        const n = el.children.length;
+        log(a, `Drew ${label(el)}: ${n} step${n === 1 ? "" : "s"}`);
+        await sleep(350 + n * 170); break;
       }
       case "fetch": {
         const fn = window.CrewFetch && window.CrewFetch[el.dataset.fetch];

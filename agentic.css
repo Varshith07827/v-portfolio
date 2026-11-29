@@ -395,3 +395,107 @@ body { font-size: 1.0625rem; line-height: 1.65; }
   .wins { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .name { max-width: none; }
 }
+
+/* ═══ pass 3: project pages as lessons ═══════════════════════════════ */
+:root { --serif: "Instrument Serif", "Iowan Old Style", Georgia, serif; }
+.readbar { position: fixed; z-index: 41; left: 0; right: 0; top: 3.8rem; height: 3px; pointer-events: none; }
+.readbar i { display: block; height: 100%; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, var(--planner), var(--writer), var(--designer), var(--builder), var(--researcher), var(--reviewer)); }
+
+/* lesson hero */
+.lesson-hero { padding-top: clamp(2rem, 4vw, 4rem); }
+.lesson-no { display: flex; align-items: baseline; gap: 0.8rem; margin-top: 0.6rem; }
+.lesson-no span { font: italic 400 var(--s2)/1 var(--serif); color: var(--planner); }
+.lesson-no b { font: 800 clamp(var(--s5), 5vw, var(--s7))/0.8 var(--disp); font-variation-settings: "wdth" 75; color: transparent; -webkit-text-stroke: 1.5px var(--planner); letter-spacing: -0.03em; }
+.c-title { margin-top: 1.2rem; font-size: clamp(4rem, 11vw, 13.5rem); line-height: 0.84; letter-spacing: -0.045em; font-variation-settings: "wdth" 74, "wght" 800, "opsz" 96;
+  transition: font-size 1.4s var(--ease), letter-spacing 1.4s var(--ease), font-variation-settings 1.4s var(--ease); }
+.crew-on .c-title:not(.styled) { font-size: clamp(3rem, 7vw, 8rem); letter-spacing: -0.01em; font-variation-settings: "wdth" 100, "wght" 300, "opsz" 96; }
+.hook { max-width: 24ch; margin-top: 1.6rem; font: italic 400 clamp(2rem, 3.6vw, 3.9rem)/1.06 var(--serif); letter-spacing: -0.01em; color: var(--ink); text-wrap: balance; }
+.lesson-meta { display: grid; grid-template-columns: auto auto 1fr auto; align-items: start; gap: 1.2rem 2.8rem; margin-top: 2.6rem; padding-top: 1.6rem; border-top: 1px solid var(--rule); }
+.lesson-meta span { display: block; font-size: 0.85rem; color: var(--mute); margin-bottom: 0.35rem; }
+.lesson-meta b { font: 700 var(--s1)/1.1 var(--disp); }
+.lesson-meta .stack { margin: 0; }
+.toc { margin-top: 2.4rem; }
+.toc > p { font: italic 400 var(--s2)/1 var(--serif); color: var(--mute); margin-bottom: 0.9rem; }
+.toc ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2.4rem; border-top: 1px solid var(--rule); }
+.toc a { display: flex; align-items: baseline; gap: 1rem; padding: 0.85rem 0; border-bottom: 1px solid var(--rule); text-decoration: none; font: 700 var(--s1)/1.2 var(--disp); font-variation-settings: "wdth" 90; transition: color 0.25s, padding 0.35s var(--ease); }
+.toc a span { font: 500 0.8rem/1 var(--mono); color: var(--t); }
+.toc a:hover { color: var(--t); padding-left: 0.5rem; }
+.lead-shot { margin: 2.8rem 0 0; }
+.lead-shot .shot { aspect-ratio: 16 / 9; border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; box-shadow: 0 30px 60px -40px rgba(21, 24, 29, 0.55); }
+.lead-shot img { transition: transform 1.2s var(--ease); }
+.lead-shot:hover img { transform: scale(1.025); }
+.lesson-nums .wins { margin-bottom: 0; }
+.lesson-nums .wins span { font-size: 1rem; line-height: 1.4; }
+
+/* chapters */
+.chapter .ch-grid { display: grid; grid-template-columns: clamp(6rem, 12vw, 12rem) minmax(0, 1fr); gap: clamp(1.4rem, 4vw, 4rem); }
+.ch-no { position: sticky; top: 6rem; align-self: start; font: 800 clamp(5rem, 10vw, 11rem)/0.8 var(--disp); font-variation-settings: "wdth" 75; letter-spacing: -0.04em; color: transparent; -webkit-text-stroke: 2px var(--tone); }
+.reviewed .ch-no { animation: numIn 0.9s var(--ease); }
+@keyframes numIn { from { opacity: 0; transform: translateY(1.5rem); } }
+.ch-body { max-width: 44rem; }
+.ch-body h2 { margin-bottom: 1.6rem; }
+.ch-body > p { font-size: 1.16rem; line-height: 1.72; color: var(--ink-2); }
+.ch-body > p + p { margin-top: 1.1rem; }
+.ch-body > p:first-of-type::first-letter { float: left; margin: 0.08em 0.12em 0 0; font: 400 4.3em/0.78 var(--serif); color: var(--tone); }
+.pull { margin: 2.6rem 0 0.4rem; padding: 0.2rem 0 0.2rem 1.4rem; border-left: 4px solid var(--tone); font: italic 400 clamp(2rem, 3.4vw, 3.5rem)/1.08 var(--serif); letter-spacing: -0.01em; color: var(--tone); text-wrap: balance; }
+.crew-on .pull.b-pending { min-height: 2.4em; }
+
+/* the flow diagram the Designer draws */
+.flow { display: flex; gap: 1.8rem; margin: 2.4rem 0 0.4rem; padding: 0; }
+.flow li { position: relative; flex: 1 1 0; min-width: 0; padding: 0.9rem 0.9rem 1rem; border: 1.5px solid var(--tone); border-radius: 10px; background: color-mix(in srgb, var(--tone) 8%, #fff); font: 600 0.95rem/1.3 var(--body); color: var(--ink); }
+.flow li span { display: block; margin-bottom: 0.35rem; font: 500 0.75rem/1 var(--mono); color: var(--tone); }
+.flow li:not(:last-child)::after { content: ""; position: absolute; top: 50%; right: -1.8rem; width: 1.8rem; height: 2px; background: var(--tone); transform-origin: 0 50%; }
+.flow li:not(:last-child)::before { content: ""; position: absolute; top: calc(50% - 4px); right: -0.15rem; width: 8px; height: 8px; border-top: 2px solid var(--tone); border-right: 2px solid var(--tone); transform: translateX(100%) rotate(45deg); }
+.crew-on .flow:not(.drawn) li { opacity: 0; transform: translateY(10px) scale(0.96); }
+.crew-on .flow:not(.drawn) li::after { transform: scaleX(0); }
+.flow.drawn li { transition: opacity 0.45s var(--ease) calc(var(--d) * 0.17s), transform 0.55s var(--ease) calc(var(--d) * 0.17s); }
+.flow.drawn li::after { transition: transform 0.35s var(--ease) calc(var(--d) * 0.17s + 0.2s); }
+
+/* screens, status, takeaways, next */
+.figs figcaption { display: flex; gap: 0.9rem; align-items: baseline; font-size: 1.02rem; color: var(--ink-2); }
+.figs figcaption b { font: 500 0.8rem/1 var(--mono); color: var(--builder); }
+.figs .shot { border-radius: 10px; overflow: hidden; }
+.feat { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.feat li { padding: 0.5rem 0.75rem; border-radius: 8px; border: 1px solid color-mix(in srgb, var(--researcher) 35%, #fff); background: color-mix(in srgb, var(--researcher) 8%, #fff); font: 500 0.78rem/1.2 var(--mono); color: #6b4700; }
+.feat li::before { content: "✓ "; color: var(--builder); font-weight: 700; }
+.feat.next-up li { border-style: dashed; background: transparent; color: var(--ink-2); }
+.feat.next-up li::before { content: "→ "; color: var(--researcher); }
+.takeaways ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 2.6rem; margin-top: 2.6rem; }
+.takeaways li b { display: block; font: 800 clamp(4rem, 6vw, 6.4rem)/0.8 var(--disp); font-variation-settings: "wdth" 75; color: transparent; -webkit-text-stroke: 2px rgba(255, 255, 255, 0.9); }
+.takeaways li p { margin-top: 1rem; font: italic 400 clamp(1.5rem, 2.1vw, 2.2rem)/1.15 var(--serif); color: #fff; }
+.next a { display: block; }
+.next a b { font-variation-settings: "wdth" 76; font-stretch: normal; color: #fff; }
+.next a em { display: block; max-width: 30ch; margin-top: 1rem; font: italic 400 clamp(1.5rem, 2.4vw, 2.5rem)/1.12 var(--serif); color: rgba(255, 255, 255, 0.88); }
+
+@media (max-width: 1100px) { .lesson-meta { grid-template-columns: auto auto; } .lesson-meta .wide { grid-column: 1 / -1; } }
+@media (max-width: 720px) {
+  .chapter .ch-grid { grid-template-columns: 1fr; gap: 0.4rem; }
+  .ch-no { position: static; font-size: 4.4rem; }
+  .toc ol, .takeaways ol { grid-template-columns: 1fr; }
+  .flow { flex-direction: column; gap: 1.4rem; }
+  .flow li:not(:last-child)::after { top: 100%; left: 1.4rem; right: auto; width: 2px; height: 1.4rem; transform-origin: 50% 0; }
+  .crew-on .flow:not(.drawn) li::after { transform: scaleY(0); }
+  .flow li:not(:last-child)::before { display: none; }
+}
+
+/* ═══ pass 4: smooth scroll + scroll-linked motion ═══ */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+.shot img { transform: none; translate: 0 var(--py, 0); scale: var(--ps, 1.08); transition: scale 0.9s var(--ease); will-change: translate; }
+.card:hover .shot img, .lead-shot:hover img, .figs figure:hover img { transform: none; --ps: 1.12; }
+.ch-no { translate: 0 var(--ny, 0); }
+.hero > *, .lesson-hero > * { translate: 0 calc(var(--hp, 0) * -40px); opacity: calc(1 - var(--hp, 0) * 0.35); }
+.hero .name, .lesson-hero .c-title { translate: 0 calc(var(--hp, 0) * -90px); }
+.card { transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease), border-color 0.35s; }
+.card:hover { transform: translateY(-6px) rotate(-0.25deg); }
+.btn { transition: transform 0.35s var(--ease), background 0.25s, color 0.25s, box-shadow 0.35s var(--ease); }
+.btn:hover { box-shadow: 0 10px 24px -12px rgba(21, 24, 29, 0.45); }
+.toc a, .bench a, .contacts a, .profiles a { transition: color 0.25s, padding 0.35s var(--ease), border-color 0.25s; }
+@media (prefers-reduced-motion: reduce) { .shot img, .ch-no, .hero > *, .lesson-hero > * { translate: none !important; scale: none !important; opacity: 1 !important; } }
+/* diagrams get the full frame width; text keeps a reading measure */
+.ch-body { max-width: none; }
+.ch-body > h2, .ch-body > p, .ch-body > .pull { max-width: 44rem; }
+.flow { gap: 1.5rem; }
+.flow li { font-size: 0.92rem; overflow-wrap: anywhere; }
+.flow li:not(:last-child)::after { right: -1.5rem; width: 1.5rem; }
