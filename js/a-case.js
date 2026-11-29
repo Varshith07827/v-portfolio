@@ -22,7 +22,7 @@
     <section class="sec lesson-hero" data-sec="Lesson ${i + 1} of ${P.length}" data-tone="planner">
       <a class="back" href="index.html#shipped" data-b="place" data-label="back link">← All projects</a>
       <p class="lesson-no" data-b="place" data-label="lesson number"><span>Lesson</span><b>${pad(i + 1)}</b></p>
-      <h1 class="c-title" data-b="type" data-style="the title: width 100 → 74, weight 300 → 800">${esc(p.name)}</h1>
+      <h1 class="c-title" data-b="type" data-style="the title: width 100 → 86, weight 300 → 640">${esc(p.name)}</h1>
       <p class="hook" data-b="type">${esc(L.hook || p.title)}</p>
       <div class="lesson-meta" data-b="place" data-label="lesson details">
         <div><span>Reading time</span><b>${mins} minutes</b></div>

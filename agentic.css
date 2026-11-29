@@ -518,3 +518,12 @@ html.lenis, html.lenis body { height: auto; }
 .about-body p:first-child { font: italic 400 clamp(1.8rem, 2.6vw, 2.7rem)/1.15 var(--serif); font-variation-settings: normal; letter-spacing: -0.01em; }
 .about-body p:last-child::first-letter { float: left; margin: 0.06em 0.12em 0 0; font: 400 3.6em/0.8 var(--serif); color: var(--writer); }
 .foot p:last-child { font-family: var(--serif); font-style: italic; font-size: 1.05rem; }
+
+/* ═══ pass 6: open up the display type (letters were colliding) ═══ */
+.name { font-size: clamp(3.8rem, 9vw, 11.4rem); line-height: 0.9; letter-spacing: -0.012em; font-variation-settings: "wdth" 86, "wght" 640, "opsz" 96; max-width: 10ch; }
+.c-title { font-size: clamp(3.8rem, 10vw, 12.4rem); line-height: 0.9; letter-spacing: -0.012em; font-variation-settings: "wdth" 86, "wght" 640, "opsz" 96; }
+.sec h2 { font-weight: 680; font-variation-settings: "wdth" 88, "opsz" 96; letter-spacing: -0.012em; line-height: 0.98; }
+.wins p, .big, .nums p { font-weight: 680; font-variation-settings: "wdth" 86; letter-spacing: -0.01em; }
+.card-top b, .job h3, .degrees h3, .beliefs b, .tiles h3 { font-weight: 680; letter-spacing: -0.005em; }
+.lesson-no b, .ch-no, .takeaways li b { font-weight: 600; font-variation-settings: "wdth" 84; letter-spacing: 0; }
+.next a b { font-weight: 680; font-variation-settings: "wdth" 86; letter-spacing: -0.01em; }
