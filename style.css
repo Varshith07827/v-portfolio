@@ -487,3 +487,34 @@ html.js body:not(.intro) .hero-bg, html.js body:not(.intro) .hero-ui { visibilit
 .case-roman .gl { stroke-width: 17; }
 .c-sect h2 span { font-size: 2.2rem; line-height: 1; margin-bottom: 0.8rem; }
 .c-sect h2 span .gl { stroke-width: 17; }
+
+/* ── unified voice: sigil marks instead of labels, plain accents ── */
+.mark { display: inline-flex; color: var(--em); font-size: 1.9rem; filter: drop-shadow(0 0 0.9rem rgba(43, 255, 143, 0.55)); margin-bottom: 0.2rem; }
+.mark .gl { stroke-width: 15; }
+.h2 em, .sign em, .pull em, .decree-quote em { color: inherit; filter: none; }
+.h2 em .wi, .sign em .wi { background: none; -webkit-text-fill-color: currentColor; color: inherit; }
+.decree-quote em { color: inherit; }
+.card-tags { font: 500 0.95rem/1.5 var(--body); letter-spacing: 0.01em; text-transform: none; color: var(--steel-2); }
+.vault-item span { font: 500 0.9rem/1.4 var(--body); letter-spacing: 0.01em; text-transform: none; color: var(--em); }
+.stackl li { font: 500 0.82rem/1 var(--body); letter-spacing: 0.02em; text-transform: none; }
+.aside-h { font: 800 1.3rem/1 var(--display); letter-spacing: 0.08em; text-transform: uppercase; color: var(--em); display: block; }
+.case-count { font: 500 0.95rem/1 var(--body); color: var(--steel-2); }
+.fig-cap { font: 400 0.95rem/1.5 var(--body); letter-spacing: 0; text-transform: none; }
+.fig-cap span:first-child { font-weight: 600; }
+.rail-hud, .hero-hud, .foot-row { text-transform: none; letter-spacing: 0.06em; font-size: 0.8rem; }
+.summon-cap { font: 800 1.3rem/1 var(--display); letter-spacing: 0.12em; text-transform: uppercase; }
+.nav-links a { font: 600 0.92rem/1 var(--body); letter-spacing: 0.04em; text-transform: none; }
+.nav-links a::after { bottom: -0.2rem; }
+/* project screenshots read as green display glass, true colour on hover */
+.frame img { filter: grayscale(0.4) sepia(0.55) hue-rotate(68deg) saturate(1.5) brightness(0.68) contrast(1.12); }
+.card:hover .frame img { filter: none; }
+.case-hero { background: linear-gradient(180deg, rgba(2, 4, 3, 0.82), rgba(2, 4, 3, 0.55) 55%, var(--black)), radial-gradient(70% 70% at 78% 10%, rgba(20, 71, 42, 0.55), transparent 70%), url("assets/doom-silhouette.jpg") center / cover; }
+.next-sec { background: linear-gradient(180deg, transparent, rgba(8, 18, 12, 0.85)), url("assets/doom-energy.jpg") center / cover; }
+
+.ledger .k, .hud-foot h4 { font: 800 1.15rem/1 var(--display); letter-spacing: 0.1em; text-transform: uppercase; color: var(--em); }
+.cap, .pairs .l, .conq .l, .gauge .gl, .job-when, .updated, .leader span, .big + .cap { font-family: var(--body); text-transform: none; letter-spacing: 0.02em; font-size: 0.95rem; font-weight: 500; color: var(--steel-2); }
+.job-when { color: var(--em); }
+.conq .l { font-size: 1.1rem; color: var(--steel); }
+.gauge .gl { font-size: 1rem; color: var(--steel); }
+.updated { font-size: 0.85rem; }
+.hero-hud { justify-content: flex-start; }

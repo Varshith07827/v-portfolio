@@ -32,15 +32,15 @@
       <li class="card" data-i="${i}">
         <a class="card-in" href="case.html#${p.id}" aria-label="${esc(p.name)} — dossier" data-cursor="Open">
           <span class="card-no">${p.num}</span>
-          <div class="frame"><img src="${esc(p.gallery[0].src)}" alt="" loading="${i < 2 ? "eager" : "lazy"}"><i class="br a"></i><i class="br b"></i><span class="tag">FIG. 1 — ${esc(p.id)}</span></div>
+          <div class="frame"><img src="${esc(p.gallery[0].src)}" alt="" loading="${i < 2 ? "eager" : "lazy"}"><i class="br a"></i><i class="br b"></i></div>
           <div class="card-body">
             <h3 class="card-name">${esc(p.name)}</h3>
             <p class="card-sub">${esc(p.title)}</p>
-            <p class="card-tags">${esc(p.tags)}</p>
+            <p class="card-tags">${esc(p.tags.replace(/ · /g, ", "))}</p>
             <span class="card-go" aria-hidden="true">→</span>
           </div>
         </a>
-      </li>`).join("") + `<li class="rail-end" aria-hidden="true">End of the archive.<br><em>Open any file.</em></li>`;
+      </li>`).join("") + `<li class="rail-end" aria-hidden="true">That is the work.<br>Open any of it.</li>`;
   }
 
   function railSetup() {
