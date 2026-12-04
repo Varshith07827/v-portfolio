@@ -1,19 +1,19 @@
 {
-  "generatedAt": "2026-12-03T06:32:29.154Z",
+  "generatedAt": "2026-12-04T14:29:21.590Z",
   "leetcode": {
     "username": "Vince7827",
-    "totalSolved": 546,
-    "easySolved": 258,
+    "totalSolved": 547,
+    "easySolved": 259,
     "mediumSolved": 217,
     "hardSolved": 71,
-    "contestRating": 1880,
-    "maxContestRating": 1880,
-    "contestsAttended": 23,
-    "topPercentage": 5.4,
+    "contestRating": 1904,
+    "maxContestRating": 1904,
+    "contestsAttended": 24,
+    "topPercentage": 4.62,
     "mostRecentContest": {
-      "title": "Weekly Contest 529",
-      "date": "2026-11-22",
-      "rank": 987
+      "title": "Weekly Contest 530",
+      "date": "2026-11-29",
+      "rank": 1147
     }
   },
   "codechef": {
