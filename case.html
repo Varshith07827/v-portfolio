@@ -3,59 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Lesson — Venkata Sai Varshith</title>
+<title>Project — Venkata Sai Varshith</title>
+<meta name="description" content="A closer look at one of six systems built by Venkata Sai Varshith.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Venkata Sai Varshith">
-<meta property="og:title" content="Venkata Sai Varshith — Project">
-<meta property="og:description" content="A closer look at one of six systems built by Venkata Sai Varshith.">
+<meta property="og:title" content="Venkata Sai Varshith — builds things that actually work">
+<meta property="og:description" content="Automation, AI and systems. Six shipped projects, 10+ hackathons won, two degrees at once.">
 <meta property="og:url" content="https://www.saiv.me/">
 <meta property="og:image" content="https://www.saiv.me/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#e4e7eb">
+<meta name="theme-color" content="#173c32">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2315181d'/%3E%3Ccircle cx='22' cy='24' r='6' fill='%233451d1'/%3E%3Ccircle cx='42' cy='24' r='6' fill='%23e2552c'/%3E%3Ccircle cx='22' cy='42' r='6' fill='%230a8f74'/%3E%3Ccircle cx='42' cy='42' r='6' fill='%23c21f5b'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="agentic.css">
-<script>document.documentElement.classList.add('js');</script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%23101a33%27/%3E%3Cpath%20d%3D%27M32%208L18%2028h7L13%2045h16v10h6V45h16L39%2028h7z%27%20fill%3D%27%232f7a58%27/%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2710%27%20r%3D%274%27%20fill%3D%27%23ffc36b%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="christmas.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-
 <header class="top">
-  <a class="brand" href="index.html">V. S. Varshith</a>
-  <nav class="links" aria-label="Site">
-    <a href="index.html#shipped">Shipped</a><a href="index.html#record">Track record</a><a href="index.html#work">Work</a><a href="index.html#school">Education</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a>
-  </nav>
-  <p class="pill"><i></i><span id="buildStatus">Starting the crew</span></p>
+  <a class="brand" href="index.html">Varshith</a>
+  <nav aria-label="Story"><a href="index.html#letter">Letter</a><a href="index.html#workshop">Workshop</a><a href="index.html#desk">Desk</a><a href="index.html#memories">Memories</a><a href="index.html#contact">Contact</a></nav>
 </header>
 
-<aside class="crew" id="crew" aria-label="Build activity">
-  <div class="crew-head">
-    <h2>Live build</h2>
-    <span id="buildPct">0%</span>
-    <div class="bar"><i id="buildBar"></i></div>
-    <button class="crew-toggle" id="crewToggle" aria-expanded="false" aria-controls="crew">Show crew</button>
-  </div>
-  <p class="ticker" id="ticker" aria-hidden="true"></p>
-  <ul class="roster" id="roster"></ul>
-  <ol class="log" id="log" aria-label="Build log"></ol>
-  <div class="crew-ctl">
-    <button id="skipBuild">Finish now</button>
-    <button data-replay>Replay build</button>
-  </div>
-</aside>
-<div class="cursors" id="cursors" aria-hidden="true"></div>
-<div class="readbar" aria-hidden="true"><i></i></div>
-
-<main id="main" class="canvas"></main>
-
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<main id="main"></main>
 <script src="js/data.js"></script>
-<script src="js/a-copy.js"></script>
-<script src="js/a-lessons.js"></script>
-<script src="js/agents.js"></script>
-<script src="js/a-case.js"></script>
-<script src="js/a-motion.js"></script>
+<script src="js/lessons.js"></script>
+<script src="js/site.js"></script>
+<script src="js/flurry.js"></script>
 </body>
 </html>

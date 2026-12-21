@@ -12,90 +12,111 @@
 <meta property="og:url" content="https://www.saiv.me/">
 <meta property="og:image" content="https://www.saiv.me/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#e4e7eb">
+<meta name="theme-color" content="#173c32">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2315181d'/%3E%3Ccircle cx='22' cy='24' r='6' fill='%233451d1'/%3E%3Ccircle cx='42' cy='24' r='6' fill='%23e2552c'/%3E%3Ccircle cx='22' cy='42' r='6' fill='%230a8f74'/%3E%3Ccircle cx='42' cy='42' r='6' fill='%23c21f5b'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="agentic.css">
-<script>document.documentElement.classList.add('js');</script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%23101a33%27/%3E%3Cpath%20d%3D%27M32%208L18%2028h7L13%2045h16v10h6V45h16L39%2028h7z%27%20fill%3D%27%232f7a58%27/%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2710%27%20r%3D%274%27%20fill%3D%27%23ffc36b%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="christmas.css">
 </head>
-<body>
+<body class="story">
 <a class="skip" href="#main">Skip to content</a>
-
+<canvas id="scene" aria-hidden="true"></canvas>
 <header class="top">
-  <a class="brand" href="#top">V. S. Varshith</a>
-  <nav class="links" aria-label="Sections">
-    <a href="#shipped">Shipped</a><a href="#record">Track record</a><a href="#work">Work</a><a href="#school">Education</a><a href="#about">About</a><a href="#contact">Contact</a>
-  </nav>
-  <p class="pill"><i></i><span id="buildStatus">Starting the crew</span></p>
+  <a class="brand" href="#arrival">Varshith</a>
+  <nav aria-label="Chapters"><a href="#letter">Letter</a><a href="#workshop">Workshop</a><a href="#desk">Desk</a><a href="#memories">Memories</a><a href="#contact">Contact</a></nav>
+  <i class="progress" aria-hidden="true"></i>
 </header>
+<div class="tags3d" id="tags3d"></div>
+<main id="main">
 
-<aside class="crew" id="crew" aria-label="Build activity">
-  <div class="crew-head">
-    <h2>Live build</h2>
-    <span id="buildPct">0%</span>
-    <div class="bar"><i id="buildBar"></i></div>
-    <button class="crew-toggle" id="crewToggle" aria-expanded="false" aria-controls="crew">Show crew</button>
+<section class="chapter cover" data-cam="arrive" id="arrival">
+  <div class="hero">
+    <p class="label">A Christmas edition · 2026</p>
+    <h1>Welcome to my <em>Winter Wonderland.</em></h1>
+    <p class="script">Where ideas become reality.</p>
+    <p class="sub">A little world of ideas, built with curiosity. I’m Venkata Sai Varshith, and I work in design, engineering and experimentation.</p>
+    <p class="actions"><a class="btn" href="#letter">Open the letter</a><a class="btn ghost" href="https://drive.google.com/file/d/1TyIl5IZtQ8gXd5CH3LH8my7f1z_xphY0/view?usp=sharing" target="_blank" rel="noopener">Résumé</a></p>
   </div>
-  <p class="ticker" id="ticker" aria-hidden="true"></p>
-  <ul class="roster" id="roster"></ul>
-  <ol class="log" id="log" aria-label="Build log"></ol>
-  <div class="crew-ctl">
-    <button id="skipBuild">Finish now</button>
-    <button data-replay>Replay build</button>
+</section>
+
+<section class="chapter right" data-cam="letter" id="letter">
+  <div class="envelope">
+    <div class="flap" aria-hidden="true"><i></i></div>
+    <article class="page paper">
+      <h2>Dear Visitor,</h2>
+      <p>I started out as the quiet kid who watched two movies a day. Somewhere along the way I co-founded a tech club, started running hackathons, and kept winning them.</p>
+      <p>I’m an engineer and a builder, and I like turning unusual ideas into things that work. Right now I’m doing a B.Tech and a B.Sc at the same time, interning for a team in Texas, and building whatever I can’t stop thinking about. I live in Visakhapatnam.</p>
+      <details class="fold" name="letter"><summary>Where I study</summary>
+      <ul class="degrees"><li><p class="when">Sep 2023 – now</p><h3>B.Tech, Computer Science</h3><p>Gayatri Vidya Parishad College for Degree and PG Courses, Visakhapatnam</p><b>CGPA 8.2</b></li>
+      <li><p class="when">Jan 2025 – now</p><h3>B.Sc, Data Science</h3><p>IIT Madras</p><b>CGPA 7.5</b></li>
+      <li><p class="when">2021 – 2023</p><h3>Class XII, PCM</h3><p>Sri Chaitanya Junior College, Visakhapatnam</p><b>89.7%</b></li>
+      <li><p class="when">2010 – 2021</p><h3>Class X, ICSE</h3><p>St. John’s Parish School, Visakhapatnam</p><b>90.2%</b></li></ul></details>
+      <details class="fold" name="letter"><summary>What I believe</summary>
+      <ol class="beliefs"><li><b>Chase craft, not clout.</b><p>A demo that works beats a deck that sells it.</p></li>
+      <li><b>Ship the rough version first.</b><p>The 3 AM prototype teaches me more than the plan ever did.</p></li>
+      <li><b>Top 1% is a habit.</b><p>Learn faster, build faster, ship better. Then do it again next week.</p></li>
+      <li><b>Pick problems that punch back.</b><p>Operating systems, payments, AI pipelines, and whatever a hackathon throws at me at 3 AM.</p></li></ol></details>
+      <p class="sign">Varshith</p>
+    </article>
   </div>
-</aside>
-<div class="cursors" id="cursors" aria-hidden="true"></div>
+</section>
 
-<main id="main" class="canvas">
+<section class="chapter left tall" data-cam="workshop" id="workshop">
+  <div class="page slim">
+    <p class="label">The workshop</p>
+    <h2>Six presents on the shelf</h2>
+    <p>Each one is a project of mine. Pick a present to unwrap it.</p>
+    <ul class="shelf" id="shelf"></ul>
+    <details><summary>Smaller builds on the bench</summary><ul class="bench"><li><a href="https://github.com/Varshith07827/AI-PII-Detector" target="_blank" rel="noopener"><b>AI PII Detector</b><p>Finds and masks personal data in uploaded files, then scores the risk against GDPR, DPDP and HIPAA.</p><span>Flask, spaCy, regex</span></a></li>
+      <li><div><b>Sentinel</b><p>Pings my services on a schedule and tells me the moment one goes down.</p><span>Flask, MongoDB Atlas</span></div></li>
+      <li><div><b>Healio</b><p>Hospital management with separate logins for doctors, labs and pharmacies, QR health cards and a disease-prediction model.</p><span>Flask, TensorFlow, SQLite</span></div></li>
+      <li><div><b>ByteCoins</b><p>NFC payments for campus. Admins write the cards, students tap to pay, Razorpay settles the money.</p><span>Java, NFC, Razorpay</span></div></li>
+      <li><a href="https://github.com/Varshith07827/Glyphs" target="_blank" rel="noopener"><b>Glyph Studio</b><p>Custom light patterns for all 36 LEDs on the back of a Nothing Phone (3a).</p><span>Kotlin, Android</span></a></li>
+      <li><a href="https://github.com/Varshith07827/ebpf" target="_blank" rel="noopener"><b>eBPF Insight</b><p>Kernel tracing that pins latency on the exact process causing it. Half done, the scheduler part works.</p><span>C, Go</span></a></li></ul></details>
+  </div>
+</section>
 
-  <section class="sec hero" id="top" data-sec="Hero" data-tone="planner">
-    <p class="brief" data-b="stream" data-agent="planner" data-label="the brief">Brief from Varshith: make it fast, make it honest, no buzzwords.</p>
-    <h1 class="name" data-b="type" data-style="the name: draft sans → Instrument Serif display"><span>Venkata Sai</span> <span>Varshith</span></h1>
-    <p class="line" data-b="type">I build things that actually work. Then I break them to see why they don’t.</p>
-    <ul class="now" data-b="place" data-label="what I’m doing now">
-      <li style="--t:var(--builder)"><b>Software intern</b> at BrainyMed, remote for a team in Texas</li>
-      <li style="--t:var(--planner)"><b>Two degrees at once:</b> B.Tech CSE at GVP, B.Sc Data Science at IIT Madras</li>
-      <li style="--t:var(--writer)"><b>Co-founder</b> of Novus Club, 100+ members and counting</li>
-    </ul>
-    <div class="cta" data-b="place" data-label="calls to action">
-      <a class="btn" href="#shipped">See what I’ve shipped</a>
-      <a class="btn ghost" href="mailto:sandakavarshith@gmail.com">Email me</a>
-      <a class="btn ghost" href="https://drive.google.com/file/d/1TyIl5IZtQ8gXd5CH3LH8my7f1z_xphY0/view?usp=sharing" target="_blank" rel="noopener">Résumé</a>
-    </div>
-  </section>
+<section class="chapter left" data-cam="desk" id="desk">
+  <div class="page">
+    <p class="label">The maker’s desk</p>
+    <h2>What I work with, and where</h2>
+    <dl class="kit"><div><dt>Languages</dt><dd>Python, Java, JavaScript, C/C++, SQL</dd></div>
+      <div><dt>Web</dt><dd>Flask, React, Next.js, Node, Express, Bootstrap, SQLAlchemy, Jinja2</dd></div>
+      <div><dt>Automation</dt><dd>Playwright, Selenium, n8n, Windows UI Automation</dd></div>
+      <div><dt>AI and ML</dt><dd>TensorFlow, spaCy, LangChain, OpenCV, local and cloud LLMs</dd></div>
+      <div><dt>Data</dt><dd>MongoDB, PostgreSQL, MySQL, SQLite, pandas</dd></div>
+      <div><dt>Every day</dt><dd>Git, Docker, Linux, Postman, Claude Code, Cursor</dd></div></dl>
+    <h3>Experience</h3>
+    <ol class="jobs"><li class="job"><details class="fold" name="job"><summary><span><b>BrainyMed</b><small>Software intern, remote for a company in Texas, Oct 2025 – now</small></span></summary>
+          <ul>
+            <li>Built a desktop automation system that reads the screen with OCR, asks a local or cloud LLM what to do, and keeps working offline until it can sync.</li>
+            <li>Built a browser tool that records a workflow once and replays it on a schedule with new inputs.</li>
+            <li>Built the internal app that hands out each day’s work and tracks progress, which used to be done by hand.</li>
+          </ul></details></li>
+      <li class="job"><details class="fold" name="job"><summary><span><b>Novus Club</b><small>Co-founder and technical lead, GVP College, Feb 2025 – now</small></span></summary>
+          <ul>
+            <li>Took the club from zero to 100+ members.</li>
+            <li>Ran 10+ college hackathons and one national hackathon with teams from the IITs.</li>
+            <li>Teach a weekly session on Python, ML and getting models into production.</li>
+            <li>Brought in Perplexity, through Comet, as a campus partner.</li>
+          </ul></details></li>
+      <li class="job"><details class="fold" name="job"><summary><span><b>VaultOfCodes</b><small>Python intern, Jun – Jul 2025</small></span></summary>
+          <ul><li>Ran code reviews that cut bugs after deployment by 25%, and we shipped two weeks early.</li></ul></details></li>
+      <li class="job"><details class="fold" name="job"><summary><span><b>Freelance</b><small>Remote, from Visakhapatnam, Jan 2023 – now</small></span></summary>
+          <ul><li>Web apps, automations and API integrations for clients, mostly in Python, Flask and SQL, and I stick around to maintain them.</li></ul></details></li>
+      <li class="job"><details class="fold" name="job"><summary><span><b>LanguifyAI</b><small>Student intern, Amaravati, Jul – Nov 2023</small></span></summary>
+          <ul><li>My first internship. Learned how a remote team actually ships, and helped deliver two weeks ahead of schedule.</li></ul></details></li></ol>
+  </div>
+</section>
 
-  <section class="sec work-grid" id="shipped" data-sec="Shipped" data-tone="builder">
-    <div class="sec-head">
-      <h2 data-b="type">Shipped</h2>
-      <p class="lede" data-b="stream">Six things I built that you can actually run. The screenshots are from the real apps, not mockups.</p>
-    </div>
-    <div class="grid" id="grid"></div>
-    <h3 class="sub" data-b="type">Smaller builds</h3>
-    <ul class="bench">
-      <li data-b="place" data-label="AI PII Detector"><a href="https://github.com/Varshith07827/AI-PII-Detector" target="_blank" rel="noopener"><b>AI PII Detector</b><p>Finds and masks personal data in uploaded files, then scores the risk against GDPR, DPDP and HIPAA.</p><span>Flask, spaCy, regex</span></a></li>
-      <li data-b="place" data-label="Sentinel"><div><b>Sentinel</b><p>Pings my services on a schedule and tells me the moment one goes down.</p><span>Flask, MongoDB Atlas</span></div></li>
-      <li data-b="place" data-label="hospital system"><div><b>Healio</b><p>Hospital management with separate logins for doctors, labs and pharmacies, QR health cards and a disease-prediction model.</p><span>Flask, TensorFlow, SQLite</span></div></li>
-      <li data-b="place" data-label="ByteCoins"><div><b>ByteCoins</b><p>NFC payments for campus. Admins write the cards, students tap to pay, Razorpay settles the money.</p><span>Java, NFC, Razorpay</span></div></li>
-      <li data-b="place" data-label="Glyph Studio"><a href="https://github.com/Varshith07827/Glyphs" target="_blank" rel="noopener"><b>Glyph Studio</b><p>Custom light patterns for all 36 LEDs on the back of a Nothing Phone (3a).</p><span>Kotlin, Android</span></a></li>
-      <li data-b="place" data-label="eBPF Insight"><a href="https://github.com/Varshith07827/ebpf" target="_blank" rel="noopener"><b>eBPF Insight</b><p>Kernel tracing that pins latency on the exact process causing it. Half done, the scheduler part works.</p><span>C, Go</span></a></li>
-    </ul>
-  </section>
-
-  <section class="sec record" id="record" data-sec="Track record" data-tone="researcher">
-    <div class="sec-head">
-      <h2 data-b="type">Track record</h2>
-      <p class="lede" data-b="stream">The LeetCode and CodeChef numbers are fetched live every time this page builds.</p>
-    </div>
-    <ul class="wins">
-      <li style="--t:var(--writer)"><p><b data-b="count" data-label="hackathons won">10</b>+</p><span>hackathons won</span></li>
-      <li style="--t:var(--designer)"><p><b data-b="count" data-label="ideathons won">3</b></p><span>ideathons won</span></li>
-      <li style="--t:var(--planner)"><p>#<b data-b="count" data-label="Codolio global rank">29</b></p><span>globally on Codolio</span></li>
-      <li style="--t:var(--builder)"><p><b data-b="count" data-label="hackathons organised">10</b>+</p><span>hackathons organised</span></li>
-    </ul>
-    <div class="board" data-b="fetch" data-fetch="stats" data-label="contest stats">
-      <div class="plat">
+<section class="chapter right" data-cam="memories" id="memories">
+  <div class="page">
+    <p class="label">The memory wall</p>
+    <h2>Moments worth framing</h2>
+    <ul class="wins"><li><b>10+</b>hackathons won</li><li><b>3</b>ideathons won</li><li><b>#29</b>globally on Codolio</li><li><b>10+</b>hackathons organised</li></ul>
+    <details class="fold"><summary>Coding contests</summary>
+    <div class="board"><div class="plat">
         <h3>LeetCode</h3>
         <p class="big" data-stat="leetcode.totalSolved">538</p><p class="cap">problems solved</p>
         <dl><div><dt>Rating</dt><dd data-stat="leetcode.contestRating">1880</dd></div><div><dt>Peak</dt><dd data-stat="leetcode.maxContestRating">1880</dd></div><div><dt>Contests</dt><dd data-stat="leetcode.contestsAttended">23</dd></div></dl>
@@ -107,116 +128,30 @@
         <p class="big" data-stat="codechef.currentRating">2017</p><p class="cap">current rating</p>
         <dl><div><dt>Peak</dt><dd data-stat="codechef.highestRating">2192</dd></div><div><dt>Contests</dt><dd data-stat="codechef.contestsAttended">9</dd></div></dl>
         <p class="recent">Latest contest: <span id="mrc">LeetCode Weekly Contest 529, rank 987</span></p>
-      </div>
-    </div>
-    <ul class="badges" data-b="place" data-label="badges">
-      <li>5★ on HackerRank</li><li>NPTEL topper badge</li><li>Comet Student Ambassador</li><li>Microsoft Azure AI Fundamentals</li><li>IBM Certified Data Analyst</li>
-    </ul>
-  </section>
+      </div></div></details>
+    <ul class="badges"><li>5★ on HackerRank</li><li>NPTEL topper badge</li><li>Comet Student Ambassador</li></ul>
+    <details class="certs"><summary>All 15 certificates</summary><dl><div><dt>Microsoft</dt><dd>Azure AI Fundamentals</dd></div><div><dt>IBM</dt><dd>Certified Data Analyst</dd><dd>Analyzing Data with Python</dd><dd>Introduction to SQL</dd><dd>Python Basics for Data Science</dd><dd>Introduction to Cloud Computing</dd><dd>Developing Generative AI Applications with Python</dd><dd>Deploy a Serverless App on IBM Code Engine</dd></div><div><dt>Google, on edX</dt><dd>AI for Anyone</dd></div><div><dt>ArmEducationX</dt><dd>Introduction to Machine Learning</dd></div><div><dt>Raspberry Pi Foundation</dt><dd>Introduction to Machine Learning and AI</dd><dd>Programming 101: An Introduction to Python for Educators</dd></div><div><dt>CurtinX</dt><dd>Introduction to the Internet of Things</dd></div><div><dt>UC3Mx</dt><dd>Introduction to Java Programming: Fundamental Data Structures and Algorithms</dd></div><div><dt>NPTEL</dt><dd>The Joy of Computing using Python</dd></div></dl></details>
+  </div>
+</section>
 
-  <section class="sec xp" id="work" data-sec="Work" data-tone="writer">
-    <div class="sec-head"><h2 data-b="type">Where I’ve worked</h2></div>
-    <ol class="jobs">
-      <li class="job" data-b="place" data-label="BrainyMed">
-        <p class="when">Oct 2025 – now</p>
-        <div><h3>BrainyMed</h3><p class="what">Software intern, remote for a company in Texas</p>
-          <ul>
-            <li>Built a desktop automation system that reads the screen with OCR, asks a local or cloud LLM what to do, and keeps working offline until it can sync.</li>
-            <li>Built a browser tool that records a workflow once and replays it on a schedule with new inputs.</li>
-            <li>Built the internal app that hands out each day’s work and tracks progress, which used to be done by hand.</li>
-          </ul></div>
-      </li>
-      <li class="job" data-b="place" data-label="Novus Club">
-        <p class="when">Feb 2025 – now</p>
-        <div><h3>Novus Club</h3><p class="what">Co-founder and technical lead, GVP College</p>
-          <ul>
-            <li>Took the club from zero to 100+ members.</li>
-            <li>Ran 10+ college hackathons and one national hackathon with teams from the IITs.</li>
-            <li>Teach a weekly session on Python, ML and getting models into production.</li>
-            <li>Brought in Perplexity, through Comet, as a campus partner.</li>
-          </ul></div>
-      </li>
-      <li class="job" data-b="place" data-label="VaultOfCodes">
-        <p class="when">Jun – Jul 2025</p>
-        <div><h3>VaultOfCodes</h3><p class="what">Python intern</p>
-          <ul><li>Ran code reviews that cut bugs after deployment by 25%, and we shipped two weeks early.</li></ul></div>
-      </li>
-      <li class="job" data-b="place" data-label="freelance">
-        <p class="when">Jan 2023 – now</p>
-        <div><h3>Freelance</h3><p class="what">Remote, from Visakhapatnam</p>
-          <ul><li>Web apps, automations and API integrations for clients, mostly in Python, Flask and SQL, and I stick around to maintain them.</li></ul></div>
-      </li>
-      <li class="job" data-b="place" data-label="LanguifyAI">
-        <p class="when">Jul – Nov 2023</p>
-        <div><h3>LanguifyAI</h3><p class="what">Student intern, Amaravati</p>
-          <ul><li>My first internship. Learned how a remote team actually ships, and helped deliver two weeks ahead of schedule.</li></ul></div>
-      </li>
-    </ol>
-  </section>
-
-  <section class="sec think" id="think" data-sec="How I think" data-tone="designer">
-    <h2 data-b="type">How I think about it</h2>
-    <ol class="beliefs">
-      <li data-b="place" data-label="belief one"><b>Chase craft, not clout.</b><p>A demo that works beats a deck that sells it.</p></li>
-      <li data-b="place" data-label="belief two"><b>Ship the rough version first.</b><p>The 3 AM prototype teaches me more than the plan ever did.</p></li>
-      <li data-b="place" data-label="belief three"><b>Top 1% is a habit.</b><p>Learn faster, build faster, ship better. Then do it again next week.</p></li>
-      <li data-b="place" data-label="belief four"><b>Pick problems that punch back.</b><p>Operating systems, payments, AI pipelines, and whatever a hackathon throws at me at 3 AM.</p></li>
-    </ol>
-  </section>
-
-  <section class="sec skills" id="toolkit" data-sec="Toolkit" data-tone="designer">
-    <div class="sec-head"><h2 data-b="type">What I reach for</h2></div>
-    <dl class="kit">
-      <div data-b="place" data-label="languages"><dt>Languages</dt><dd>Python, Java, JavaScript, C/C++, SQL</dd></div>
-      <div data-b="place" data-label="web"><dt>Web</dt><dd>Flask, React, Next.js, Node, Express</dd></div>
-      <div data-b="place" data-label="automation"><dt>Automation</dt><dd>Playwright, Selenium, n8n, Windows UI Automation</dd></div>
-      <div data-b="place" data-label="AI and ML"><dt>AI and ML</dt><dd>TensorFlow, spaCy, LangChain, OpenCV, local and cloud LLMs</dd></div>
-      <div data-b="place" data-label="data"><dt>Data</dt><dd>MongoDB, PostgreSQL, MySQL, SQLite, pandas</dd></div>
-      <div data-b="place" data-label="everyday tools"><dt>Every day</dt><dd>Git, Docker, Linux, Postman, Claude Code, Cursor</dd></div>
-    </dl>
-  </section>
-
-  <section class="sec school" id="school" data-sec="Education" data-tone="planner">
-    <div class="sec-head"><h2 data-b="type">Two degrees, same time</h2><p class="lede" data-b="stream">Yes, both at once. No, I don’t sleep much.</p></div>
-    <ul class="degrees">
-      <li data-b="place" data-label="B.Tech"><p class="when">Sep 2023 – now</p><h3>B.Tech, Computer Science</h3><p>Gayatri Vidya Parishad College for Degree and PG Courses, Visakhapatnam</p><b>CGPA 8.2</b></li>
-      <li data-b="place" data-label="B.Sc"><p class="when">Jan 2025 – now</p><h3>B.Sc, Data Science</h3><p>IIT Madras</p><b>CGPA 7.5</b></li>
-    </ul>
-  </section>
-
-  <section class="sec about" id="about" data-sec="About" data-tone="writer">
-    <div class="sec-head"><h2 data-b="type">The longer version</h2></div>
-    <div class="about-body">
-      <p data-b="stream">I started out as the quiet kid who watched two movies a day. Somewhere along the way I co-founded a tech club, started running hackathons, and kept winning them.</p>
-      <p data-b="stream">Now I’m doing a B.Tech and a B.Sc at the same time, interning for a team in Texas, and building whatever I can’t stop thinking about. I live in Visakhapatnam.</p>
-    </div>
-  </section>
-
-  <section class="sec contact" id="contact" data-sec="Contact" data-tone="planner">
-    <h2 data-b="type">Got a problem that fights back?</h2>
-    <p class="lede" data-b="stream">Send it over. Email is the fastest way to reach me.</p>
-    <a class="btn big" data-b="place" data-label="email button" href="mailto:sandakavarshith@gmail.com">sandakavarshith@gmail.com</a>
-    <ul class="contacts" data-b="place" data-label="profile links">
-      <li><a href="https://github.com/Varshith07827" target="_blank" rel="noopener">GitHub ↗</a></li>
-      <li><a href="https://www.linkedin.com/in/saivarshith-" target="_blank" rel="noopener">LinkedIn ↗</a></li>
-      <li><a href="https://leetcode.com/u/Vince7827/" target="_blank" rel="noopener">LeetCode ↗</a></li>
-      <li><a href="https://www.codechef.com/users/vince7827" target="_blank" rel="noopener">CodeChef ↗</a></li>
-      <li><a href="https://drive.google.com/file/d/1TyIl5IZtQ8gXd5CH3LH8my7f1z_xphY0/view?usp=sharing" target="_blank" rel="noopener">Résumé ↗</a></li>
-      <li><a href="tel:+917981149423">+91 79811 49423</a></li>
-    </ul>
-  </section>
-
-  <footer class="foot">
-    <p id="receipt">The crew is still working.</p>
-    <p>Built with consistency, caffeine and questionable sleep. <button data-replay class="link">Replay the build</button></p>
-  </footer>
+<section class="chapter left door" data-cam="door" id="contact">
+  <div class="page">
+    <p class="label">The cosy cabin</p>
+    <h2>Every great story starts with a conversation.</h2>
+    <p class="actions"><a class="btn" href="mailto:sandakavarshith@gmail.com">Let’s connect</a><a class="btn line" href="https://github.com/Varshith07827" target="_blank" rel="noopener">Explore GitHub</a><a class="btn line" href="https://www.linkedin.com/in/saivarshith-" target="_blank" rel="noopener">LinkedIn</a></p>
+    <ul class="contacts"><li><a href="mailto:sandakavarshith@gmail.com">sandakavarshith@gmail.com</a></li><li><a href="tel:+917981149423">+91 79811 49423</a></li><li><a href="https://leetcode.com/u/Vince7827/" target="_blank" rel="noopener">LeetCode</a></li><li><a href="https://www.codechef.com/users/vince7827" target="_blank" rel="noopener">CodeChef</a></li><li><a href="https://drive.google.com/file/d/1TyIl5IZtQ8gXd5CH3LH8my7f1z_xphY0/view?usp=sharing" target="_blank" rel="noopener">Résumé</a></li></ul>
+    <p class="fine">Built with consistency, caffeine and questionable sleep.</p>
+  </div>
+</section>
 </main>
-
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<dialog id="project" aria-labelledby="p-name" data-lenis-prevent></dialog>
+<div class="found" id="found" role="status" hidden><span>You found Olaf. <small><a href="https://sketchfab.com/3d-models/olaf-3d-rigged-83324c86aeb144a1a2417d4148d1eab5" target="_blank" rel="noopener">Model</a> by rsn3d, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></small></span> <button type="button">Back to the story</button></div>
+<div class="glow" aria-hidden="true"></div>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
 <script src="js/data.js"></script>
-<script src="js/a-copy.js"></script>
-<script src="js/agents.js"></script>
-<script src="js/a-home.js"></script>
-<script src="js/a-motion.js"></script>
+<script src="js/lessons.js"></script>
+<script src="js/site.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module" src="js/hero.js"></script>
 </body>
 </html>
